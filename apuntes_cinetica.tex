@@ -1,0 +1,250 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{cite}
+
+\geometry{margin=1in}
+
+\title{\textbf{Descripción Cinética de los Plasmas}\\
+\large Apuntes Teóricos de Respaldo para la Exposición de Dinámica de Plasmas}
+\author{\textbf{Curso de Dinámica de Plasmas (MHD)}}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Estos apuntes proporcionan una descripción matemática y física rigurosa de la teoría cinética de los plasmas, sirviendo como entregable y material de estudio. Se aborda la transición desde la descripción de partículas individuales hasta los modelos macroscópicos de fluidos (MHD), deduciendo las ecuaciones de transporte mediante momentos de la ecuación de Vlasov. Asimismo, se analiza detalladamente el fenómeno cinético por excelencia, el Amortiguamiento de Landau, y se describe la inestabilidad de doble haz utilizada en la simulación numérica acompañante.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Introducción: ¿Por qué la descripción cinética?}
+La magnetohidrodinámica (MHD) y los modelos multifluido describen al plasma como uno o varios fluidos interpenetrados caracterizados por cantidades macroscópicas promediadas en el espacio, tales como la densidad $n(\mathbf{x},t)$, la velocidad media $\mathbf{u}(\mathbf{x},t)$ y el tensor de presiones $\mathbf{P}(\mathbf{x},t)$. Estos modelos macroscópicos son aproximaciones de gran utilidad, pero descansan sobre una hipótesis fundamental: el \textbf{equilibrio termodinámico local}. 
+
+Para que un fluido se mantenga en equilibrio local, es necesario que ocurran colisiones frecuentes entre las partículas, de modo que la función de distribución de velocidades se relaje rápidamente a una distribución maxwelliana:
+\begin{equation}
+    f_M(\mathbf{v}) = n \left( \frac{m}{2\pi k_B T} \right)^{3/2} \exp\left( -\frac{m(\mathbf{v} - \mathbf{u})^2}{2 k_B T} \right)
+\end{equation}
+
+Sin embargo, muchos plasmas naturales y de laboratorio son extraordinariamente calientes y diluidos. En estas condiciones, el parámetro de plasma $N_D$, que representa el número de partículas dentro de una esfera de Debye, es muy grande ($N_D = n \lambda_D^3 \gg 1$). La consecuencia de esto es que la frecuencia de colisiones binarias (colisiones Coulombianas de corto alcance) es extremadamente pequeña en comparación con la frecuencia de plasma ($\nu_{col} \ll \omega_{pe}$). 
+
+En un plasma de este tipo (denominado \textbf{plasma colisionless} o sin colisiones), las partículas individuales interactúan principalmente a través del campo electromagnético promedio de largo alcance generado por la acumulación de cargas y corrientes de todas las demás partículas. En este régimen sin colisiones:
+\begin{enumerate}
+    \item No hay garantía de que la distribución de velocidades sea maxwelliana.
+    \item Fenómenos colectivos en los que un grupo particular de partículas entra en resonancia con una onda no pueden describirse con ecuaciones de fluidos.
+    \item La física de micro-escalas del plasma requiere hacer un seguimiento de la densidad de partículas en el \textbf{espacio de fases}.
+\end{enumerate}
+
+Por lo tanto, la descripción cinética es el marco fundamental y necesario para entender la dinámica detallada de los plasmas colisionless.
+
+\section{El Espacio de Fases y la Función de Distribución}
+En lugar de intentar seguir la trayectoria individual de $10^{20}$ partículas (lo cual es computacionalmente imposible y físicamente poco útil), definimos una descripción estadística. Para una especie dada $s$ (electrones, iones), introducimos el \textbf{espacio de fases} de 6 dimensiones, cuyos ejes son las coordenadas espaciales $\mathbf{x} = (x, y, z)$ y las velocidades $\mathbf{v} = (v_x, v_y, v_z)$.
+
+Definimos la \textbf{función de distribución en el espacio de fases}, $f_s(\mathbf{x}, \mathbf{v}, t)$, de tal manera que el número de partículas de la especie $s$ que en el tiempo $t$ se encuentran en el volumen diferencial $d^3x$ alrededor de $\mathbf{x}$ y con velocidades en el intervalo $d^3v$ alrededor de $\mathbf{v}$ está dado por:
+\begin{equation}
+    dN_s = f_s(\mathbf{x}, \mathbf{v}, t) \, d^3x \, d^3v
+\end{equation}
+
+La densidad de partículas macroscópica en el espacio real se obtiene integrando $f_s$ sobre todo el espacio de velocidades:
+\begin{equation}
+    n_s(\mathbf{x}, t) = \int f_s(\mathbf{x}, \mathbf{v}, t) \, d^3v
+\end{equation}
+
+Dado que el número de partículas es una cantidad real no negativa, la función de distribución $f_s$ debe ser siempre no negativa, $f_s \geq 0$, y decaer a cero cuando $|\mathbf{v}| \to \infty$ debido a límites de energía física.
+
+\section{Las Ecuaciones Cinéticas}
+La evolución temporal de la función de distribución $f_s$ viene gobernada por el flujo de partículas en el espacio de fases bajo la influencia de fuerzas externas y colectivas.
+
+\subsection{Ecuación de Klimontovich}
+Si consideramos al plasma como un conjunto exacto de partículas puntuales, la función de distribución micro-exacta viene dada por una suma de deltas de Dirac:
+\begin{equation}
+    F_s^{micro}(\mathbf{x}, \mathbf{v}, t) = \sum_{j=1}^{N} \delta(\mathbf{x} - \mathbf{x}_j(t)) \delta(\mathbf{v} - \mathbf{v}_j(t))
+\end{equation}
+La evolución de $F_s^{micro}$ está descrita por la ecuación de Klimontovich, la cual es exacta pero contiene todas las fluctuaciones a pequeña escala (campos de corto alcance de colisiones individuales).
+
+\subsection{Ecuación de Boltzmann}
+Al promediar estadísticamente la ecuación de Klimontovich sobre un ensamble de sistemas, separamos los campos y la función de distribución en valores promedio y fluctuaciones. La ecuación resultante para la función de distribución promediada $f_s$ es la \textbf{ecuación de Boltzmann}:
+\begin{equation}
+    \frac{\partial f_s}{\partial t} + \mathbf{v} \cdot \nabla f_s + \frac{\mathbf{F}}{m_s} \cdot \nabla_v f_s = \left( \frac{\partial f_s}{\partial t} \right)_{col}
+\end{equation}
+donde $\mathbf{F} = q_s (\mathbf{E} + \mathbf{v} \times \mathbf{B})$ es la fuerza electromagnética de Lorentz promedio, y el lado derecho representa el término o colisionador de colisiones (por ejemplo, el colisionador de Fokker-Planck para colisiones coulombianas de largo alcance, o el modelo Krook de relajación rápida).
+
+\subsection{Ecuación de Vlasov}
+En el límite donde las colisiones binarias son completamente despreciables ($\nu_{col} \to 0$), el término de colisión en el lado derecho se anula. Obtenemos la célebre \textbf{ecuación de Vlasov} (1938):
+\begin{equation}
+    \frac{\partial f_s}{\partial t} + \mathbf{v} \cdot \nabla f_s + \frac{q_s}{m_s} (\mathbf{E} + \mathbf{v} \times \mathbf{B}) \cdot \frac{\partial f_s}{\partial \mathbf{v}} = 0
+\end{equation}
+
+Matemáticamente, la ecuación de Vlasov expresa el \textbf{Teorema de Liouville} en el espacio de fases: la densidad de partículas a lo largo de la trayectoria de una partícula en el espacio de fases (características del sistema) se conserva de forma idéntica, es decir, el fluido en el espacio de fases es incompresible:
+\begin{equation}
+    \frac{d f_s}{dt} = 0
+\end{equation}
+
+\subsection{El Sistema Vlasov-Maxwell Auto-consistente}
+Los campos electromagnéticos $\mathbf{E}(\mathbf{x},t)$ y $\mathbf{B}(\mathbf{x},t)$ en la ecuación de Vlasov no son externos, sino campos colectivos auto-consistentes determinados a partir de las fuentes macroscópicas de carga $\rho_e$ y corriente $\mathbf{J}$ generadas por el propio plasma:
+\begin{align}
+    \rho_e(\mathbf{x}, t) &= \sum_{s} q_s \int f_s(\mathbf{x}, \mathbf{v}, t) \, d^3v \\
+    \mathbf{J}(\mathbf{x}, t) &= \sum_{s} q_s \int \mathbf{v} f_s(\mathbf{x}, \mathbf{v}, t) \, d^3v
+\end{align}
+
+Estas fuentes alimentan las ecuaciones de Maxwell:
+\begin{align}
+    \nabla \cdot \mathbf{E} &= \frac{\rho_e}{\epsilon_0} \\
+    \nabla \cdot \mathbf{B} &= 0 \\
+    \nabla \times \mathbf{E} &= -\frac{\partial \mathbf{B}}{\partial t} \\
+    \nabla \times \mathbf{B} &= \mu_0 \mathbf{J} + \mu_0 \epsilon_0 \frac{\partial \mathbf{E}}{\partial t}
+\end{align}
+
+El sistema acoplado Vlasov-Maxwell es no lineal e integro-diferencial, describiendo una vasta gama de fenómenos ondulatorios, inestabilidades y procesos de autogestión en plasmas.
+
+\section{De la Teoría Cinética a los Momentos de Fluidos}
+Una de las aplicaciones más importantes de la teoría cinética es justificar y derivar rigurosamente las ecuaciones de fluidos. Esto se logra tomando \textbf{momentos} de la ecuación cinética de Boltzmann/Vlasov en el espacio de velocidades.
+
+Definimos los momentos multiplicando la ecuación cinética por diferentes potencias de $\mathbf{v}$ e integrando sobre todo el espacio de velocidades.
+
+\subsection{Momento de Orden Cero: Ecuación de Continuidad}
+Multiplicamos la ecuación de Vlasov por $1$ e integramos sobre $d^3v$:
+\begin{equation}
+    \int \frac{\partial f_s}{\partial t} d^3v + \int \mathbf{v} \cdot \nabla f_s d^3v + \frac{q_s}{m_s} \int (\mathbf{E} + \mathbf{v} \times \mathbf{B}) \cdot \frac{\partial f_s}{\partial \mathbf{v}} d^3v = 0
+\end{equation}
+
+Analicemos término a término:
+\begin{enumerate}
+    \item Como $\mathbf{v}$ y $t$ son variables independientes en el espacio de fases, podemos extraer la derivada temporal fuera de la integral:
+    \begin{equation}
+        \int \frac{\partial f_s}{\partial t} d^3v = \frac{\partial}{\partial t} \int f_s d^3v = \frac{\partial n_s}{\partial t}
+    \end{equation}
+    \item Similarmente para la derivada espacial ($\mathbf{v}$ no depende de $\mathbf{x}$):
+    \begin{equation}
+        \int \mathbf{v} \cdot \nabla f_s d^3v = \nabla \cdot \int \mathbf{v} f_s d^3v = \nabla \cdot (n_s \mathbf{u}_s)
+    \end{equation}
+    donde definimos la velocidad de flujo del fluido como el promedio de velocidad: $\mathbf{u}_s(\mathbf{x},t) \equiv \frac{1}{n_s} \int \mathbf{v} f_s d^3v$.
+    \item El tercer término que contiene la fuerza de Lorentz se anula al aplicar integración por partes en el espacio de velocidades, puesto que $f_s \to 0$ cuando $v \to \infty$ y además $\nabla_v \cdot (\mathbf{E} + \mathbf{v} \times \mathbf{B}) = 0$.
+\end{enumerate}
+
+Reuniendo los resultados, obtenemos la \textbf{ecuación de continuidad de fluidos}:
+\begin{equation}
+    \frac{\partial n_s}{\partial t} + \nabla \cdot (n_s \mathbf{u}_s) = 0
+\end{equation}
+
+\subsection{Momento de Orden Uno: Ecuación de Momento Lineal}
+Multiplicamos la ecuación de Vlasov por $m_s \mathbf{v}$ e integramos sobre $d^3v$. Definimos la velocidad peculiar o de fluctuación térmica como $\mathbf{w} \equiv \mathbf{v} - \mathbf{u}_s$. Tras efectuar la integración por partes en el término de fuerza y reorganizar los términos espaciales, obtenemos:
+\begin{equation}
+    m_s n_s \left( \frac{\partial \mathbf{u}_s}{\partial t} + (\mathbf{u}_s \cdot \nabla)\mathbf{u}_s \right) = n_s q_s (\mathbf{E} + \mathbf{u}_s \times \mathbf{B}) - \nabla \cdot \mathbf{P}_s
+\end{equation}
+donde $\mathbf{P}_s$ es el \textbf{tensor de presiones}, definido macroscópicamente a partir de la fluctuación térmica de las velocidades:
+\begin{equation}
+    \mathbf{P}_s \equiv m_s \int (\mathbf{v} - \mathbf{u}_s)(\mathbf{v} - \mathbf{u}_s) f_s \, d^3v
+\end{equation}
+
+Si la distribución de velocidades es isotrópica en el sistema de referencia del fluido, el tensor de presiones se reduce a una presión escalar $p_s$: $\mathbf{P}_s = p_s \mathbf{I}$, donde $p_s = n_s k_B T_s$. La ecuación toma entonces la forma familiar de la fuerza de Lorentz fluida más el gradiente de presión $-\nabla p_s$.
+
+\subsection{El Problema del Cierre (Closure Problem)}
+Al analizar este procedimiento se revela una dificultad matemática intrínseca:
+\begin{itemize}
+    \item La ecuación para el momento 0 (densidad $n$) requiere conocer el momento 1 (velocidad $\mathbf{u}$).
+    \item La ecuación para el momento 1 (velocidad $\mathbf{u}$) requiere conocer el momento 2 (tensor de presión $\mathbf{P}$).
+    \item Si tomamos el momento de orden 2 para obtener una ecuación para $\mathbf{P}$, este dependerá del momento de orden 3 (tensor de flujo de calor $\mathbf{Q}$).
+\end{itemize}
+Esta jerarquía infinita de ecuaciones se conoce como el \textbf{problema del cierre}. Para truncar la serie y obtener un sistema cerrado de ecuaciones fluidas con el que trabajar, es necesario plantear una ecuación de estado adicional o suposición de cierre basada en la física del problema:
+\begin{itemize}
+    \item \textbf{Aproximación de Plasma Frío:} Asumir que las velocidades térmicas son insignificantes frente a las velocidades de fase, de forma que $\mathbf{P}_s \approx 0$.
+    \item \textbf{Cierre Adiabático/Isotérmico:} Utilizar una relación termodinámica para relacionar la presión con la densidad: $p n^{-\gamma} = \text{constante}$.
+    \item \textbf{Teoría de Braginskii:} En plasmas colisionales, el flujo de calor puede aproximarse mediante coeficientes de conductividad térmica proporcionales a los gradientes de temperatura ($\mathbf{q} = -\kappa \nabla T$).
+\end{itemize}
+
+\section{Amortiguamiento de Landau (Landau Damping)}
+El Amortiguamiento de Landau es uno de los fenómenos más sorprendentes y fundamentales de la física de plasmas cinéticos. Descubierto por Lev Landau en 1946, describe el decaimiento exponencial de ondas electrostáticas en un plasma sin colisiones.
+
+\subsection{Explicación Física: La Analogía del Surfista}
+Consideremos una onda electrostática de la forma $E(x,t) = E_0 \cos(kx - \omega t)$ que viaja en la dirección $+x$ con una velocidad de fase $v_{ph} = \omega/k$. 
+
+Las partículas cargadas (electrones) interaccionan fuertemente con la onda si sus velocidades individuales $v$ son muy cercanas a la velocidad de fase de la onda ($v \approx v_{ph}$). Estas se denominan \textbf{partículas resonantes}.
+\begin{itemize}
+    \item \textbf{Partículas ligeramente más lentas que la onda ($v < v_{ph}$):} Son atrapadas en los pozos de potencial de la onda y aceleradas por esta. Al ser aceleradas, las partículas ganan energía cinética a expensas de la energía de la onda.
+    \item \textbf{Partículas ligeramente más rápidas que la onda ($v > v_{ph}$):} Empujan a la onda desde atrás, desacelerándose y transfiriendo su energía cinética a la onda.
+\end{itemize}
+
+El resultado neto de esta interacción depende del número relativo de partículas lentas versus rápidas. En una distribución térmica estándar (como una maxwelliana $f_0(v)$), la pendiente de la función de distribución en la zona de resonancia es negativa, es decir:
+\begin{equation}
+    \left. \frac{\partial f_0}{\partial v} \right|_{v = v_{ph}} < 0
+\end{equation}
+Esto significa que hay más partículas ligeramente más lentas que la onda que partículas más rápidas. Por lo tanto, el número de partículas que absorben energía de la onda supera al de las que le entregan energía. Como resultado neto, la onda pierde energía y su amplitud se amortigua en el tiempo. Es vital destacar que este proceso no involucra colisiones; la energía se transfiere de la onda colectiva al movimiento térmico de las partículas resonantes individuales (un proceso reversible en el espacio de fases).
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.55\textwidth]{figuras/1_fase_lineal.png}
+    \caption{Representación en el espacio de fases de la distribución de electrones durante la fase lineal de crecimiento de una inestabilidad, mostrando la distorsión de la función de distribución.}
+    \label{fig:lineal}
+\end{figure}
+
+\subsection{Esquema Matemático}
+Para derivar el amortiguamiento de Landau, partimos de las ecuaciones de Vlasov y Poisson linealizadas en 1D para electrones (con iones inmóviles de fondo):
+\begin{align}
+    \frac{\partial f_1}{\partial t} + v \frac{\partial f_1}{\partial x} - \frac{e}{m_e} E_1 \frac{\partial f_0}{\partial v} &= 0 \\
+    \frac{\partial E_1}{\partial x} &= -\frac{e}{\epsilon_0} \int f_1 \, dv
+\end{align}
+
+Asumiendo una dependencia armónica de la forma $\exp(i(kx - \omega t))$ con una frecuencia compleja $\omega = \omega_r + i\gamma$ (donde $\gamma$ representa la tasa de crecimiento o amortiguamiento):
+\begin{equation}
+    f_1(v) = -i \frac{e}{m_e} E_1 \frac{\partial f_0 / \partial v}{\omega - kv}
+\end{equation}
+
+Sustituyendo esto en la ecuación de Poisson obtenemos la relación de dispersión dieléctrica:
+\begin{equation}
+    \epsilon(k, \omega) \equiv 1 - \frac{\omega_{pe}^2}{k^2 n_0} \int_{-\infty}^{\infty} \frac{\partial f_0 / \partial v}{v - \omega/k} \, dv = 0
+\end{equation}
+
+La integral presenta una singularidad matemática (un polo) en la velocidad de resonancia $v = \omega/k$. Landau demostró que la integración debe realizarse a lo largo de un contorno en el plano complejo de velocidades que pase por debajo del polo (el \textbf{Contorno de Landau}). 
+
+Para amortiguamiento débil ($|\gamma| \ll \omega_r$), se utiliza la identidad de Sokhotski-Plemelj para evaluar la integral cerca del eje real:
+\begin{equation}
+    \lim_{\gamma \to 0^+} \frac{1}{v - \omega/k} = \mathcal{P}\left(\frac{1}{v - \omega_r/k}\right) + i\pi \delta\left(v - \frac{\omega_r}{k}\right)
+\end{equation}
+donde $\mathcal{P}$ denota el valor principal de Cauchy. Evaluando las partes real e imaginaria de la relación de dispersión, se deduce la tasa de amortiguamiento de Landau $\gamma$:
+\begin{equation}
+    \gamma \approx \left. \frac{\pi}{2} \frac{\omega_{pe}^3}{k^2 n_0} \frac{\partial f_0}{\partial v} \right|_{v = \omega_r/k}
+\end{equation}
+
+Como $\partial f_0 / \partial v < 0$ para una maxwelliana, $\gamma < 0$, lo que confirma el amortiguamiento de la perturbación.
+
+\section{Aplicación: La Inestabilidad de Doble Haz}
+Si en lugar de tener una única maxwelliana, la función de distribución posee zonas donde la derivada respecto a la velocidad es positiva:
+\begin{equation}
+    \left. \frac{\partial f_0}{\partial v} \right|_{v = v_{ph}} > 0
+\end{equation}
+entonces hay más partículas veloces que lentas entregando energía a la onda. En este escenario, la perturbación electrostática se amplifica exponencialmente en el tiempo ($\gamma > 0$), provocando una inestabilidad cinética.
+
+Un ejemplo clásico es la \textbf{Inestabilidad de Doble Haz} (Two-Stream Instability), que ocurre cuando dos corrientes de electrones con velocidades opuestas $\pm v_d$ penetran un fondo neutro de iones. La función de distribución del estado inicial tiene la forma de ``jorobas de camello'' con un mínimo en $v=0$.
+
+La simulación computacional adjunta en \texttt{simulacion\_cinetica.py} utiliza el método Particle-In-Cell (PIC) para ilustrar la evolución temporal de esta inestabilidad en el espacio de fases:
+\begin{itemize}
+    \item \textbf{Fase Inicial ($t=0$):} Dos líneas horizontales bien definidas a $v \approx \pm 1$ con una pequeña perturbación espacial de onda.
+    \item \textbf{Fase Lineal ($t \approx 7$):} La perturbación crece exponencialmente. El campo eléctrico auto-consistente $E_x$ extrae energía cinética de los haces, lo que se traduce en una modulación sinusoidal visible en el espacio de fases (ver Figura \ref{fig:lineal}).
+    \item \textbf{Fase de Saturación ($t \approx 14$):} La amplitud del campo eléctrico es tan grande que atrapa a los electrones en pozos de potencial, obligándolos a orbitar en el espacio de fases y formando un gran vórtice o ``ojo'' característico. Esto marca el fin del crecimiento exponencial de la energía electrostática.
+    \item \textbf{Fase de Mezcla en Fase (Phase-mixing) ($t \approx 25$):} Los electrones atrapados continúan girando a diferentes frecuencias angulares debido a que el pozo de potencial no es armónico. El vórtice se estira y se enrolla de forma muy compleja, distribuyendo las partículas finamente en el espacio de fases hasta aproximarse a un estado turbulento macroscópicamente estabilizado.
+\end{itemize}
+
+\section{Conclusiones}
+La descripción cinética mediante la función de distribución $f(\mathbf{x}, \mathbf{v}, t)$ y la ecuación de Vlasov proporciona un nivel de detalle físico inaccesible para los modelos de fluidos (MHD). Permite modelar el comportamiento no maxwelliano de plasmas diluidos, capturar interacciones resonantes onda-partícula como el amortiguamiento de Landau, y simular inestabilidades micro-cinéticas que gobiernan el transporte anómalo en sistemas astrofísicos y reactores de fusión nuclear.
+
+\bibliographystyle{plain}
+\begin{thebibliography}{9}
+\bibitem{davidson}
+P. A. Davidson. \emph{Introduction to Magnetohydrodynamics}. Cambridge Texts in Applied Mathematics. Cambridge University Press, 2nd edition, 2017.
+\bibitem{chen}
+Francis F. Chen. \emph{Introduction to Plasma Physics and Controlled Fusion}. Springer, 3rd edition, 2016.
+\bibitem{bittencourt}
+J. A. Bittencourt. \emph{Fundamentals of Plasma Physics}. Springer, 3rd edition, 2004.
+\end{thebibliography}
+
+\end{document}

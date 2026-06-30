@@ -1,0 +1,407 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+% CONFIGURACIÓN DE DISEÑO MODERN Y PREMIUM (A ESTILO METROPOLIS / CUSTOM)
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{} % Quitar barra de navegación clásica Beamer
+\setbeamertemplate{footline}[frame number] % Solo mostrar número de página elegante
+
+% Paleta de colores premium
+\definecolor{primary}{HTML}{1A1A24}      % Gris oscuro / pizarra
+\definecolor{secondary}{HTML}{2D3142}    % Gris azulado
+\definecolor{accent}{HTML}{FF6B6B}       % Coral para resaltar
+\definecolor{tealaccent}{HTML}{4ECDC4}   % Turquesa para fórmulas/éxito
+\definecolor{background}{HTML}{F7F9FA}   % Fondo de diapositiva claro limpio
+\definecolor{darkbg}{HTML}{121216}       % Fondo oscuro para inicio/fin
+
+% Aplicar colores de Beamer
+\setbeamercolor{background canvas}{bg=background}
+\setbeamercolor{normal text}{fg=secondary}
+\setbeamercolor{structure}{fg=primary}
+\setbeamercolor{title}{fg=primary}
+\setbeamercolor{frametitle}{fg=white, bg=primary}
+\setbeamercolor{item}{fg=accent}
+
+% Bloques personalizados
+\setbeamercolor{block title}{fg=white, bg=secondary}
+\setbeamercolor{block body}{fg=secondary, bg=white}
+
+% Redondear cajas de bloques y sombras
+\setbeamertemplate{blocks}[rounded][shadow=true]
+
+% Ajustes de fuentes
+\setbeamerfont{title}{size=\Large, series=\bfseries}
+\setbeamerfont{frametitle}{size=\large, series=\bfseries}
+\setbeamerfont{author}{size=\small}
+\setbeamerfont{institute}{size=\tiny}
+
+\title{Descripción Cinética de los Plasmas}
+\subtitle{El nexo fundamental entre partículas individuales y modelos de fluidos (MHD)}
+\author{Curso de Dinámica de Plasmas (MHD)}
+\institute{Exposición de Clase}
+\date{\today}
+
+\begin{document}
+
+% 1. PORTADA CON FONDO OSCURO PREMIUM
+{
+\setbeamercolor{background canvas}{bg=darkbg}
+\setbeamercolor{normal text}{fg=white}
+\setbeamercolor{author}{fg=tealaccent}
+\setbeamercolor{date}{fg=white}
+\begin{frame}[plain]
+    \centering
+    \vspace{1.5cm}
+    {\Huge\color{white}\bfseries Descripción Cinética \\ de los Plasmas}\\[0.4cm]
+    {\large\color{tealaccent} El nexo fundamental entre partículas y fluidos (MHD)}\\[1cm]
+    \hrule height 1.5pt \hfill\\[0.8cm]
+    {\normalsize\color{white} Exposición de Temas de Dinámica de Plasmas}\\[0.2cm]
+    {\small\color{gray} \today}
+\end{frame}
+}
+
+% 2. INTRODUCCIÓN Y MOTIVACIÓN
+\begin{frame}{1. Introducción: ¿Por qué ir más allá de los fluidos?}
+    \begin{columns}
+        \begin{column}{0.55\textwidth}
+            \textbf{El Modelo de Fluidos (MHD):}
+            \begin{itemize}
+                \item Describe variables promedio: $n(\mathbf{x},t)$, $\mathbf{u}(\mathbf{x},t)$, $p(\mathbf{x},t)$.
+                \item Presupone \textbf{equilibrio termodinámico local} (distribución maxwelliana).
+                \item Requiere colisiones muy frecuentes para validez física.
+            \end{itemize}
+            
+            \vspace{0.3cm}
+            \textbf{El Límite ``Collisionless'':}
+            \begin{itemize}
+                \item En plasmas calientes y diluidos: $N_D = n \lambda_D^3 \gg 1$.
+                \item Colisiones binarias son despreciables ($\nu_{col} \ll \omega_{pe}$).
+                \item Las partículas interactúan mediante campos colectivos promedio de largo alcance.
+            \end{itemize}
+        \end{column}
+        
+        \begin{column}{0.4\textwidth}
+            \begin{block}{Deficiencia de Fluidos}
+                Los fluidos no pueden capturar:
+                \begin{itemize}
+                    \item Resonancias onda-partícula.
+                    \item Distribuciones de velocidad no maxwellianas (haces, colas calientes).
+                    \item Efectos cinéticos disipativos sin colisiones.
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% 3. EL ESPACIO DE FASES y LA FUNCIÓN DE DISTRIBUCIÓN
+\begin{frame}{2. El Espacio de Fases y la Función de Distribución}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \begin{itemize}
+                \item \textbf{Espacio de Fases:} Espacio continuo de 6 dimensiones $(\mathbf{x}, \mathbf{v})$ para describir la posición y velocidad de las partículas.
+                \item \textbf{Función de Distribución} $f_s(\mathbf{x}, \mathbf{v}, t)$:
+                \begin{equation*}
+                    dN_s = f_s(\mathbf{x}, \mathbf{v}, t) \, d^3x \, d^3v
+                \end{equation*}
+                Define el número de partículas de la especie $s$ en el volumen diferencial en $t$.
+                \item \textbf{Densidad Macroscópica} $n_s(\mathbf{x},t)$:
+                \begin{equation*}
+                    n_s(\mathbf{x}, t) = \int f_s(\mathbf{x}, \mathbf{v}, t) \, d^3v
+                \end{equation*}
+            \end{itemize}
+        \end{column}
+        
+        \begin{column}{0.45\textwidth}
+            \begin{block}{Propiedades}
+                \begin{itemize}
+                    \item Físicamente: $f_s(\mathbf{x}, \mathbf{v}, t) \geq 0$.
+                    \item Límites: $f_s \to 0$ cuando $|\mathbf{v}| \to \infty$.
+                    \item Nos da la probabilidad de encontrar partículas en una celda infinitesimal del espacio de fases.
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% 4. ECUACIONES CINÉTICAS (Klimontovich, Boltzmann y Vlasov)
+\begin{frame}{3. Ecuaciones Cinéticas: Boltzmann y Vlasov}
+    \begin{block}{Ecuación de Boltzmann}
+        \begin{equation*}
+            \frac{\partial f_s}{\partial t} + \mathbf{v} \cdot \nabla f_s + \frac{q_s}{m_s} (\mathbf{E} + \mathbf{v} \times \mathbf{B}) \cdot \frac{\partial f_s}{\partial \mathbf{v}} = \left( \frac{\partial f_s}{\partial t} \right)_{col}
+        \end{equation*}
+    \end{block}
+    
+    \vspace{0.2cm}
+    \textbf{Ecuación de Vlasov (Límite sin colisiones):}
+    \begin{itemize}
+        \item Cuando las colisiones binarias se anulan: $\left( \frac{\partial f_s}{\partial t} \right)_{col} = 0$.
+        \item \textbf{Teorema de Liouville:} La densidad en el espacio de fases se conserva a lo largo de las trayectorias de las partículas (fluido incompresible en espacio de fases):
+        \begin{equation*}
+            \frac{d f_s}{d t} = 0
+        \end{equation*}
+    \end{itemize}
+\end{frame}
+
+% 5. EL SISTEMA AUTO-CONSISTENTE VLASOV-MAXWELL
+\begin{frame}{3. Ecuaciones Cinéticas: Auto-consistencia Vlasov-Maxwell}
+    La dinámica es no lineal y acoplada a través de las fuentes de carga y corriente:
+    
+    \begin{columns}
+        \begin{column}{0.48\textwidth}
+            \textbf{Fuentes Macroscópicas:}
+            \begin{align*}
+                \rho_e(\mathbf{x}, t) &= \sum_{s} q_s \int f_s(\mathbf{x}, \mathbf{v}, t) \, d^3v \\
+                \mathbf{J}(\mathbf{x}, t) &= \sum_{s} q_s \int \mathbf{v} f_s(\mathbf{x}, \mathbf{v}, t) \, d^3v
+            \end{align*}
+            Estas fuentes determinan los campos electromagnéticos colectivos $\mathbf{E}$ y $\mathbf{B}$ mediante las \textbf{ecuaciones de Maxwell}.
+        \end{column}
+        
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Esquema de Acoplamiento}
+                \begin{equation*}
+                \begin{array}{ccc}
+                f_s(\mathbf{x}, \mathbf{v}, t) & \longrightarrow & \rho_e, \mathbf{J} \\
+                \uparrow & & \downarrow \\
+                \text{Fuerza de Lorentz} & \longleftarrow & \mathbf{E}, \mathbf{B} \text{ (Maxwell)}
+                \end{array}
+                \end{equation*}
+                Este lazo de retroalimentación origina ondas e inestabilidades complejas en el plasma.
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% 6. DERIVACIÓN DE LAS ECUACIONES DE FLUIDOS (MOMENTOS)
+\begin{frame}{4. De la Teoría Cinética a los Fluidos (Momentos)}
+    Si integramos la ecuación de Vlasov multiplicada por $1, m_s\mathbf{v}, m_s v^2/2$, obtenemos las ecuaciones de fluidos:
+    
+    \begin{itemize}
+        \item \textbf{Momento de orden 0 ($1 \cdot d^3v$): Ecuación de Continuidad}
+        \begin{equation*}
+            \frac{\partial n_s}{\partial t} + \nabla \cdot (n_s \mathbf{u}_s) = 0 \quad \text{donde} \quad \mathbf{u}_s = \frac{1}{n_s} \int \mathbf{v} f_s d^3v
+        \end{equation*}
+        \item \textbf{Momento de orden 1 ($m_s \mathbf{v} \cdot d^3v$): Conservación del Momento Lineal}
+        \begin{equation*}
+            m_s n_s \left( \frac{\partial \mathbf{u}_s}{\partial t} + (\mathbf{u}_s \cdot \nabla)\mathbf{u}_s \right) = n_s q_s (\mathbf{E} + \mathbf{u}_s \times \mathbf{B}) - \nabla \cdot \mathbf{P}_s
+        \end{equation*}
+        donde el tensor de presiones se define como:
+        \begin{equation*}
+            \mathbf{P}_s = m_s \int (\mathbf{v} - \mathbf{u}_s)(\mathbf{v} - \mathbf{u}_s) f_s d^3v
+        \end{equation*}
+    \end{itemize}
+\end{frame}
+
+% 7. EL PROBLEMA DEL CIERRE (CLOSURE PROBLEM)
+\begin{frame}{4. De la Teoría Cinética a los Fluidos: El problema del cierre}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \textbf{Jerarquía Infinita:}
+            \begin{itemize}
+                \item La ecuación para $n$ depende de $\mathbf{u}$ (momento superior).
+                \item La ecuación para $\mathbf{u}$ depende de $\mathbf{P}$ (momento superior).
+                \item La ecuación para $\mathbf{P}$ depende del flujo de calor $\mathbf{Q}$ (momento superior).
+            \end{itemize}
+            Para resolver el sistema, debemos truncar e introducir una relación de \textbf{cierre} artificial.
+        \end{column}
+        
+        \begin{column}{0.45\textwidth}
+            \begin{block}{Cierres Típicos}
+                \begin{itemize}
+                    \item \textbf{Aproximación Fría:} $T_s \approx 0 \implies \mathbf{P}_s \approx 0$.
+                    \item \textbf{Cierre Termodinámico:} Suponer comportamiento adiabático o isotérmico:
+                    \begin{equation*}
+                        p n^{-\gamma} = \text{constante}
+                    \end{equation*}
+                    \item \textbf{Cierre de Braginskii:} Flujo de calor viscoso dependiente de conductividad térmica y gradientes de temperatura (en plasmas colisionales).
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% 8. AMORTIGUAMIENTO DE LANDAU: ANALOGÍA
+\begin{frame}{5. Fenómeno Cinético: Amortiguamiento de Landau}
+    \textbf{¿Qué es?} Decaimiento de perturbaciones de onda electrostáticas en un plasma colisionless (sin pérdidas óhmicas ni viscosas).
+    
+    \begin{columns}
+        \begin{column}{0.55\textwidth}
+            \textbf{La Analogía del Surfista (Interacción Resonante):}
+            \begin{itemize}
+                \item La onda viaja a velocidad de fase $v_{ph} = \omega/k$.
+                \item Las partículas resonantes con $v \approx v_{ph}$ interactúan fuertemente.
+                \item \textbf{Partículas lentas ($v < v_{ph}$):} Son aceleradas por la onda, ganando energía a expensas de la amplitud de la onda.
+                \item \textbf{Partículas rápidas ($v > v_{ph}$):} Son frenadas por la onda, entregándole energía a la onda.
+            \end{itemize}
+        \end{column}
+        
+        \begin{column}{0.4\textwidth}
+            \begin{block}{Resultado Neto}
+                Si la función de distribución decae térmicamente:
+                \begin{equation*}
+                    \left. \frac{\partial f_0}{\partial v} \right|_{v = v_{ph}} < 0
+                \end{equation*}
+                ¡Hay más partículas lentas que rápidas! La onda neto se amortigua exponencialmente.
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% 9. AMORTIGUAMIENTO DE LANDAU: MATEMÁTICAS
+\begin{frame}{5. Amortiguamiento de Landau: Esquema Matemático}
+    Linealizando la ecuación de Vlasov y Poisson 1D en perturbaciones ($f = f_0 + f_1$, con $E = E_1$):
+    \begin{equation*}
+        \epsilon(k, \omega) \equiv 1 - \frac{\omega_{pe}^2}{k^2 n_0} \int_{-\infty}^{\infty} \frac{\partial f_0 / \partial v}{v - \omega/k} \, dv = 0
+    \end{equation*}
+    
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \begin{itemize}
+                \item La integral tiene un polo en $v = \omega/k$.
+                \item Se resuelve usando el \textbf{Contorno de Landau} en el plano complejo.
+                \item Para amortiguamiento débil ($\gamma \ll \omega_r$):
+                \begin{equation*}
+                    \gamma \approx \left. \frac{\pi}{2} \frac{\omega_{pe}^3}{k^2 n_0} \frac{\partial f_0}{\partial v} \right|_{v = \omega_r/k}
+                \end{equation*}
+            \end{itemize}
+        \end{column}
+        
+        \begin{column}{0.45\textwidth}
+            \begin{block}{Frecuencia y Tasa de Decaimiento}
+                Para una distribución maxwelliana y $k \lambda_D \ll 1$:
+                \begin{align*}
+                    \omega_r^2 &\approx \omega_{pe}^2 (1 + 3 k^2 \lambda_D^2) \\
+                    \gamma &\approx -\sqrt{\frac{\pi}{8}} \frac{\omega_{pe}}{(k \lambda_D)^3} \exp \left( -\frac{1}{2 k^2 \lambda_D^2} - \frac{3}{2} \right)
+                \end{align*}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% 10. INESTABILIDAD DE DOBLE HAZ: CONCEPTO
+\begin{frame}{6. Aplicación Práctica: Inestabilidad de Doble Haz}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \textbf{Origen Físico:}
+            \begin{itemize}
+                \item Ocurre cuando dos haces de electrones penetran el plasma con velocidades opuestas $\pm v_d$.
+                \item En el espacio de velocidades, la función de distribución tiene un mínimo en $v=0$ y dos crestas (``jorobas de camello'').
+                \item En la región de resonancia, hay más partículas rápidas que lentas:
+                \begin{equation*}
+                    \left. \frac{\partial f_0}{\partial v} \right|_{v = v_{ph}} > 0
+                \end{equation*}
+                \item ¡La perturbación de la onda se amplifica de forma inestable ($\gamma > 0$)!
+            \end{itemize}
+        \end{column}
+        
+        \begin{column}{0.45\textwidth}
+            \begin{block}{Simulación PIC (Particle-In-Cell)}
+                Utilizamos un resolvedor PIC electrostático 1D para simular $10^5$ electrones y trazar la evolución del espacio de fases $(x, v)$ y la energía del campo eléctrico $U_E(t)$.
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% 11. RESULTADOS DE LA SIMULACIÓN: ESTADO INICIAL Y LINEAL
+\begin{frame}{6. Resultados de Simulación: Estado Inicial y Lineal}
+    \begin{columns}
+        \begin{column}{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{figuras/0_estado_inicial.png}
+            \par\vspace{0.1cm}{\centering\small \textbf{t = 0.0}: Dos corrientes de partículas paralelas con pequeña perturbación sinusoidal espacial.\par}
+        \end{column}
+        
+        \begin{column}{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{figuras/1_fase_lineal.png}
+            \par\vspace{0.1cm}{\centering\small \textbf{t = 7.0}: Crecimiento lineal de la inestabilidad. Se observa la modulación espacial de los haces.\par}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% 12. RESULTADOS DE LA SIMULACIÓN: SATURACIÓN Y MEZCLA
+\begin{frame}{6. Resultados de Simulación: Saturación y Mezcla de Fase}
+    \begin{columns}
+        \begin{column}{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{figuras/2_saturacion.png}
+            \par\vspace{0.1cm}{\centering\small \textbf{t = 14.0}: Saturación no lineal. Los electrones son atrapados por el campo y forman vórtices en el espacio de fases.\par}
+        \end{column}
+        
+        \begin{column}{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{figuras/3_phase_mixing.png}
+            \par\vspace{0.1cm}{\centering\small \textbf{t = 25.0}: Mezcla en fase (Phase-mixing). Los vórtices se dispersan finamente hasta estabilizarse macroscópicamente.\par}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% 13. EVOLUCIÓN DIAGNÓSTICA DE LA ENERGÍA
+\begin{frame}{6. Resultados de Simulación: Evolución de la Energía}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \includegraphics[width=0.95\textwidth]{figuras/4_evolucion_energia.png}
+        \end{column}
+        
+        \begin{column}{0.45\textwidth}
+            \begin{block}{Análisis del Gráfico}
+                \begin{itemize}
+                    \item \textbf{Crecimiento Lineal ($t < 7$):} La energía electrostática $U_E \propto E^2$ crece exponencialmente a una tasa constante $\gamma$.
+                    \item \textbf{Saturación ($7 < t < 14$):} El atrapamiento de partículas en los pozos de potencial limita el crecimiento máximo del campo.
+                    \item \textbf{Turbulencia y Phase-mixing ($t > 14$):} El sistema oscila y se amortigua hacia un estado estacionario no maxwelliano.
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% 14. CONCLUSIONES
+\begin{frame}{7. Conclusiones Claras y Sucintas}
+    \begin{enumerate}
+        \item \textbf{Limitación de Fluidos:} Los modelos de fluidos (MHD) fallan en plasmas diluidos y de alta temperatura donde no hay colisiones frecuentes y la distribución no es maxwelliana.
+        \item \textbf{Necesidad de la Teoría Cinética:} La ecuación de Vlasov-Maxwell es fundamental para describir interacciones colectivas de largo alcance sin colisiones.
+        \item \textbf{Amortiguamiento de Landau:} Es el efecto no colisional por el cual la onda transfiere energía cinética de forma directa y reversible a las partículas resonantes lentas.
+        \item \textbf{Inestabilidades Micro-cinéticas:} Como la de doble haz, transforman la energía libre de velocidades de flujo en campo eléctrico electrostático, saturándose mediante el atrapamiento físico de cargas.
+    \end{enumerate}
+\end{frame}
+
+% 15. REFERENCIAS
+\begin{frame}{Referencias y Lectura Recomendada}
+    \begin{thebibliography}{10}
+        \bibitem{davidson}
+        P. A. Davidson.
+        \newblock {\em Introduction to Magnetohydrodynamics}.
+        \newblock Cambridge University Press, 2nd edition, 2017.
+        
+        \bibitem{chen}
+        Francis F. Chen.
+        \newblock {\em Introduction to Plasma Physics and Controlled Fusion}.
+        \newblock Springer, 3rd edition, 2016.
+        
+        \bibitem{bittencourt}
+        J. A. Bittencourt.
+        \newblock {\em Fundamentals of Plasma Physics}.
+        \newblock Springer, 3rd edition, 2004.
+    \end{thebibliography}
+\end{frame}
+
+% 16. DESPEDIDA OSCURA PREMIUM
+{
+\setbeamercolor{background canvas}{bg=darkbg}
+\setbeamercolor{normal text}{fg=white}
+\begin{frame}[plain]
+    \centering
+    \vspace{2cm}
+    {\Huge\color{white}\bfseries ¡Muchas Gracias!}\\[0.5cm]
+    {\large\color{tealaccent} ¿Preguntas y Respuestas?}\\[1cm]
+    \hrule height 1.5pt \hfill\\[1cm]
+    {\small\color{gray} Los entregables (PDF de Apuntes, Láminas y Código de Simulación) se subirán al portal.}
+\end{frame}
+}
+
+\end{document}
