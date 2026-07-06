@@ -69,7 +69,61 @@ Si consideramos al plasma como un conjunto exacto de partículas puntuales, la f
 \begin{equation}
     F_s^{micro}(\mathbf{x}, \mathbf{v}, t) = \sum_{j=1}^{N} \delta(\mathbf{x} - \mathbf{x}_j(t)) \delta(\mathbf{v} - \mathbf{v}_j(t))
 \end{equation}
-La evolución de $F_s^{micro}$ está descrita por la ecuación de Klimontovich, la cual es exacta pero contiene todas las fluctuaciones a pequeña escala (campos de corto alcance de colisiones individuales).
+La evolución de $F_s^{micro}$ está descrita por la \textbf{ecuación de Klimontovich}, la cual es exacta pero contiene todas las fluctuaciones a pequeña escala (campos de corto alcance de colisiones individuales):
+\begin{equation}
+    \frac{\partial F_s^{micro}}{\partial t} + \mathbf{v} \cdot \nabla F_s^{micro} + \frac{q_s}{m_s} (\mathbf{E}^{m} + \mathbf{v} \times \mathbf{B}^{m}) \cdot \frac{\partial F_s^{micro}}{\partial \mathbf{v}} = 0
+\end{equation}
+donde $\mathbf{E}^{m}$ y $\mathbf{B}^{m}$ son los campos electromagnéticos microscópicos altamente fluctuantes debido a la discreción de las partículas.
+
+\subsubsection{Derivación Matemática}
+Para deducir esta ecuación a partir de $F_s^{micro}$, partimos de las ecuaciones de movimiento para cada partícula individual $j$:
+\begin{equation}
+    \frac{d\mathbf{x}_j(t)}{dt} = \mathbf{v}_j(t), \quad \frac{d\mathbf{v}_j(t)}{dt} = \mathbf{a}_j(t) = \frac{q_s}{m_s} \left( \mathbf{E}^m(\mathbf{x}_j(t), t) + \mathbf{v}_j(t) \times \mathbf{B}^m(\mathbf{x}_j(t), t) \right)
+\end{equation}
+
+Calculamos la derivada parcial temporal de $F_s^{micro}$ aplicando la regla de la cadena sobre las trayectorias de las partículas $\mathbf{x}_j(t)$ y $\mathbf{v}_j(t)$:
+\begin{align}
+    \frac{\partial F_s^{micro}}{\partial t} &= \sum_{j=1}^{N} \left[ \frac{\partial}{\partial t} \delta(\mathbf{x} - \mathbf{x}_j(t)) \delta(\mathbf{v} - \mathbf{v}_j(t)) + \delta(\mathbf{x} - \mathbf{x}_j(t)) \frac{\partial}{\partial t} \delta(\mathbf{v} - \mathbf{v}_j(t)) \right] \nonumber \\
+    &= -\sum_{j=1}^{N} \left[ \frac{d\mathbf{x}_j}{dt} \cdot \nabla_x \delta(\mathbf{x} - \mathbf{x}_j(t)) \delta(\mathbf{v} - \mathbf{v}_j(t)) + \frac{d\mathbf{v}_j}{dt} \cdot \nabla_v \delta(\mathbf{v} - \mathbf{v}_j(t)) \delta(\mathbf{x} - \mathbf{x}_j(t)) \right] \nonumber \\
+    &= -\sum_{j=1}^{N} \left[ \mathbf{v}_j(t) \cdot \nabla_x \delta(\mathbf{x} - \mathbf{x}_j(t)) \delta(\mathbf{v} - \mathbf{v}_j(t)) + \mathbf{a}_j(t) \cdot \nabla_v \delta(\mathbf{v} - \mathbf{v}_j(t)) \delta(\mathbf{x} - \mathbf{x}_j(t)) \right]
+\end{align}
+
+Ahora simplificamos cada término aprovechando las propiedades de la delta de Dirac:
+\begin{enumerate}
+    \item \textbf{Término Espacial:}
+    Dado que la delta de Dirac $\delta(\mathbf{v} - \mathbf{v}_j(t))$ se anula en cualquier parte excepto cuando la coordenada continua de velocidad $\mathbf{v}$ coincide con $\mathbf{v}_j(t)$, podemos reemplazar el vector discreto $\mathbf{v}_j(t)$ por el continuo $\mathbf{v}$. Puesto que $\mathbf{v}$ no depende del índice $j$ ni del operador $\nabla_x$, lo extraemos de la sumatoria:
+    \begin{equation}
+        \sum_{j=1}^{N} \mathbf{v}_j(t) \cdot \nabla_x \delta(\mathbf{x} - \mathbf{x}_j(t)) \delta(\mathbf{v} - \mathbf{v}_j(t)) = \mathbf{v} \cdot \nabla_x \sum_{j=1}^{N} \delta(\mathbf{x} - \mathbf{x}_j(t)) \delta(\mathbf{v} - \mathbf{v}_j(t)) = \mathbf{v} \cdot \nabla_x F_s^{micro}
+    \end{equation}
+
+    \item \textbf{Término de Velocidad:}
+    Definimos la aceleración del espacio de fases como $\mathbf{a}(\mathbf{x}, \mathbf{v}, t) = \frac{q_s}{m_s}(\mathbf{E}^m(\mathbf{x}, t) + \mathbf{v} \times \mathbf{B}^m(\mathbf{x}, t))$. Debido al factor $\delta(\mathbf{x} - \mathbf{x}_j(t))\delta(\mathbf{v} - \mathbf{v}_j(t))$, podemos evaluar la aceleración de la partícula $\mathbf{a}_j(t) = \mathbf{a}(\mathbf{x}_j(t), \mathbf{v}_j(t), t)$ en las coordenadas continuas $\mathbf{x}$ y $\mathbf{v}$:
+    \begin{equation}
+        \mathbf{a}_j(t) \delta(\mathbf{x} - \mathbf{x}_j(t))\delta(\mathbf{v} - \mathbf{v}_j(t)) = \mathbf{a}(\mathbf{x}, \mathbf{v}, t) \delta(\mathbf{x} - \mathbf{x}_j(t))\delta(\mathbf{v} - \mathbf{v}_j(t))
+    \end{equation}
+    Introduciendo este resultado y utilizando que $\mathbf{a}_j(t)$ no depende de la variable continua $\mathbf{v}$:
+    \begin{align}
+        \sum_{j=1}^{N} \delta(\mathbf{x} - \mathbf{x}_j(t)) \mathbf{a}_j(t) \cdot \nabla_v \delta(\mathbf{v} - \mathbf{v}_j(t)) &= \sum_{j=1}^{N} \delta(\mathbf{x} - \mathbf{x}_j(t)) \nabla_v \cdot \left[ \mathbf{a}_j(t) \delta(\mathbf{v} - \mathbf{v}_j(t)) \right] \nonumber \\
+        &= \nabla_v \cdot \sum_{j=1}^{N} \mathbf{a}_j(t) \delta(\mathbf{x} - \mathbf{x}_j(t)) \delta(\mathbf{v} - \mathbf{v}_j(t)) \nonumber \\
+        &= \nabla_v \cdot \left[ \mathbf{a}(\mathbf{x}, \mathbf{v}, t) \sum_{j=1}^{N} \delta(\mathbf{x} - \mathbf{x}_j(t)) \delta(\mathbf{v} - \mathbf{v}_j(t)) \right] \nonumber \\
+        &= \nabla_v \cdot \left[ \mathbf{a}(\mathbf{x}, \mathbf{v}, t) F_s^{micro} \right]
+    \end{align}
+    Expandiendo la divergencia del producto:
+    \begin{equation}
+        \nabla_v \cdot \left[ \mathbf{a}(\mathbf{x}, \mathbf{v}, t) F_s^{micro} \right] = F_s^{micro} \left(\nabla_v \cdot \mathbf{a}\right) + \mathbf{a} \cdot \nabla_v F_s^{micro}
+    \end{equation}
+    Puesto que los campos eléctricos $\mathbf{E}^m$ son independientes de la velocidad y el término magnético $\nabla_v \cdot (\mathbf{v} \times \mathbf{B}^m) = 0$, la divergencia de la aceleración en el espacio de velocidades es nula ($\nabla_v \cdot \mathbf{a} = 0$). Así, el término se reduce exactamente a:
+    \begin{equation}
+        \mathbf{a}(\mathbf{x}, \mathbf{v}, t) \cdot \nabla_v F_s^{micro}
+    \end{equation}
+\end{enumerate}
+
+Reuniendo ambos términos simplificados, obtenemos la ecuación de conservación exacta:
+\begin{equation}
+    \frac{\partial F_s^{micro}}{\partial t} + \mathbf{v} \cdot \nabla_x F_s^{micro} + \mathbf{a}(\mathbf{x}, \mathbf{v}, t) \cdot \nabla_v F_s^{micro} = 0
+\end{equation}
+que corresponde precisamente a la ecuación de Klimontovich.
+
 
 \subsection{Ecuación de Boltzmann}
 Al promediar estadísticamente la ecuación de Klimontovich sobre un ensamble de sistemas, separamos los campos y la función de distribución en valores promedio y fluctuaciones. La ecuación resultante para la función de distribución promediada $f_s$ es la \textbf{ecuación de Boltzmann}:
@@ -112,41 +166,186 @@ Una de las aplicaciones más importantes de la teoría cinética es justificar y
 Definimos los momentos multiplicando la ecuación cinética por diferentes potencias de $\mathbf{v}$ e integrando sobre todo el espacio de velocidades.
 
 \subsection{Momento de Orden Cero: Ecuación de Continuidad}
-Multiplicamos la ecuación de Vlasov por $1$ e integramos sobre $d^3v$:
+Multiplicamos la ecuación de Vlasov por $1$ e integramos sobre todo el espacio de velocidades $d^3v$:
 \begin{equation}
     \int \frac{\partial f_s}{\partial t} d^3v + \int \mathbf{v} \cdot \nabla f_s d^3v + \frac{q_s}{m_s} \int (\mathbf{E} + \mathbf{v} \times \mathbf{B}) \cdot \frac{\partial f_s}{\partial \mathbf{v}} d^3v = 0
 \end{equation}
 
-Analicemos término a término:
+Analicemos detalladamente cada término para su desarrollo en pizarra:
 \begin{enumerate}
-    \item Como $\mathbf{v}$ y $t$ son variables independientes en el espacio de fases, podemos extraer la derivada temporal fuera de la integral:
+    \item \textbf{Primer Término (Derivada Temporal):}
+    Dado que las variables independientes en el espacio de fases son $(\mathbf{x}, \mathbf{v}, t)$, el tiempo $t$ y la velocidad $\mathbf{v}$ son totalmente independientes. Por ende, la derivada parcial temporal se extrae de la integral:
     \begin{equation}
         \int \frac{\partial f_s}{\partial t} d^3v = \frac{\partial}{\partial t} \int f_s d^3v = \frac{\partial n_s}{\partial t}
     \end{equation}
-    \item Similarmente para la derivada espacial ($\mathbf{v}$ no depende de $\mathbf{x}$):
+    donde se usa la definición macroscópica de la densidad $n_s(\mathbf{x},t) \equiv \int f_s d^3v$.
+
+    \item \textbf{Segundo Término (Derivada Espacial):}
+    Igualmente, las coordenadas espaciales $\mathbf{x}$ y la velocidad $\mathbf{v}$ son independientes. Sacando el operador divergencia espacial fuera de la integral:
     \begin{equation}
         \int \mathbf{v} \cdot \nabla f_s d^3v = \nabla \cdot \int \mathbf{v} f_s d^3v = \nabla \cdot (n_s \mathbf{u}_s)
     \end{equation}
-    donde definimos la velocidad de flujo del fluido como el promedio de velocidad: $\mathbf{u}_s(\mathbf{x},t) \equiv \frac{1}{n_s} \int \mathbf{v} f_s d^3v$.
-    \item El tercer término que contiene la fuerza de Lorentz se anula al aplicar integración por partes en el espacio de velocidades, puesto que $f_s \to 0$ cuando $v \to \infty$ y además $\nabla_v \cdot (\mathbf{E} + \mathbf{v} \times \mathbf{B}) = 0$.
+    donde se define la velocidad promedio o velocidad del fluido como $\mathbf{u}_s(\mathbf{x},t) \equiv \frac{1}{n_s} \int \mathbf{v} f_s d^3v$.
+
+    \item \textbf{Tercer Término (Fuerza de Lorentz):}
+    Escribamos el término en notación de índices ($i = 1, 2, 3$) para mayor claridad en el desarrollo de pizarra:
+    \begin{equation}
+        \frac{q_s}{m_s} \int \mathbf{F}_L \cdot \frac{\partial f_s}{\partial \mathbf{v}} d^3v = \frac{q_s}{m_s} \int F_{Li} \frac{\partial f_s}{\partial v_i} d^3v
+    \end{equation}
+    donde $F_{Li} = E_i + (\mathbf{v} \times \mathbf{B})_i = E_i + \epsilon_{ijk} v_j B_k$. Aplicamos el teorema de la divergencia (o integración por partes) en el espacio de velocidades:
+    \begin{equation}
+        \int F_{Li} \frac{\partial f_s}{\partial v_i} d^3v = \int \frac{\partial}{\partial v_i} (F_{Li} f_s) d^3v - \int f_s \frac{\partial F_{Li}}{\partial v_i} d^3v
+    \end{equation}
+    La primera integral de la derecha es una divergencia total en el espacio de velocidades, por lo que se convierte en una integral sobre la superficie en el infinito:
+    \begin{equation}
+        \int \frac{\partial}{\partial v_i} (F_{Li} f_s) d^3v = \oint_{\infty} f_s F_{Li} \, dS_{vi} = 0
+    \end{equation}
+    la cual se anula de forma exacta puesto que la función de distribución física $f_s(\mathbf{x},\mathbf{v},t)$ decae a cero para velocidades infinitas.
+    
+    Para la segunda integral, calculamos la divergencia de la fuerza de Lorentz respecto a la velocidad:
+    \begin{equation}
+        \frac{\partial F_{Li}}{\partial v_i} = \frac{\partial}{\partial v_i} \left( E_i + \epsilon_{ijk} v_j B_k \right) = \frac{\partial E_i}{\partial v_i} + \epsilon_{ijk} B_k \frac{\partial v_j}{\partial v_i}
+    \end{equation}
+    Puesto que el campo eléctrico $\mathbf{E}$ es independiente de la velocidad, $\frac{\partial E_i}{\partial v_i} = 0$. En el segundo término, la derivada es $\frac{\partial v_j}{\partial v_i} = \delta_{ji}$, lo cual da:
+    \begin{equation}
+        \epsilon_{ijk} B_k \delta_{ji} = \epsilon_{iik} B_k = 0
+    \end{equation}
+    debido a que el tensor de Levi-Civita $\epsilon_{ijk}$ es antisimétrico en sus dos primeros índices ($i$ e $i$). Por lo tanto, la divergencia de la fuerza es nula: $\frac{\partial F_{Li}}{\partial v_i} = 0$, lo que anula de forma exacta todo el término de Lorentz.
 \end{enumerate}
 
-Reuniendo los resultados, obtenemos la \textbf{ecuación de continuidad de fluidos}:
+Reuniendo los resultados, obtenemos de forma rigurosa la \textbf{ecuación de continuidad de fluidos}:
 \begin{equation}
     \frac{\partial n_s}{\partial t} + \nabla \cdot (n_s \mathbf{u}_s) = 0
 \end{equation}
 
 \subsection{Momento de Orden Uno: Ecuación de Momento Lineal}
-Multiplicamos la ecuación de Vlasov por $m_s \mathbf{v}$ e integramos sobre $d^3v$. Definimos la velocidad peculiar o de fluctuación térmica como $\mathbf{w} \equiv \mathbf{v} - \mathbf{u}_s$. Tras efectuar la integración por partes en el término de fuerza y reorganizar los términos espaciales, obtenemos:
+Multiplicamos la ecuación de Vlasov por $m_s \mathbf{v}$ (o en componentes, $m_s v_j$) e integramos sobre $d^3v$:
+\begin{equation}
+    \int m_s v_j \frac{\partial f_s}{\partial t} d^3v + \int m_s v_j v_i \frac{\partial f_s}{\partial x_i} d^3v + q_s \int v_j \left( E_i + \epsilon_{ikl} v_k B_l \right) \frac{\partial f_s}{\partial v_i} d^3v = 0
+\end{equation}
+
+Desarrollemos cada término paso a paso para la pizarra:
+\begin{enumerate}
+    \item \textbf{Primer Término (Evolución Temporal):}
+    \begin{equation}
+        \frac{\partial}{\partial t} \int m_s v_j f_s d^3v = \frac{\partial}{\partial t} (m_s n_s u_{sj})
+    \end{equation}
+    donde se ha usado la definición del flujo de momentum medio $n_s u_{sj}$.
+    
+    \item \textbf{Segundo Término (Flujo Convectivo):}
+    Extraemos el operador gradiente espacial de la integral:
+    \begin{equation}
+        \frac{\partial}{\partial x_i} \int m_s v_i v_j f_s d^3v
+    \end{equation}
+    Para desglosar esta integral física, introducimos la velocidad peculiar de fluctuación térmica $\mathbf{w} \equiv \mathbf{v} - \mathbf{u}_s$, de modo que $\mathbf{v} = \mathbf{u}_s + \mathbf{w}$. Sustituyendo en la integral:
+    \begin{align}
+        \int v_i v_j f_s d^3v &= \int (u_{si} + w_i)(u_{sj} + w_j) f_s d^3v \nonumber \\
+        &= \int \left( u_{si} u_{sj} + u_{si} w_j + u_{sj} w_i + w_i w_j \right) f_s d^3v \nonumber \\
+        &= u_{si} u_{sj} \int f_s d^3v + u_{si} \int w_j f_s d^3v + u_{sj} \int w_i f_s d^3v + \int w_i w_j f_s d^3v
+    \end{align}
+    Por definición de la velocidad peculiar, su valor promedio es nulo: $\int w_i f_s d^3v = \int (v_i - u_{si}) f_s d^3v = n_s u_{si} - u_{si} n_s = 0$. Por lo tanto, los dos términos intermedios se anulan. Nos queda:
+    \begin{equation}
+        \int v_i v_j f_s d^3v = n_s u_{si} u_{sj} + \int w_i w_j f_s d^3v
+    \end{equation}
+    Multiplicando por $m_s$, definimos el \textbf{tensor de presiones} $\mathbf{P}_s$ cuyas componentes son $P_{sij} \equiv m_s \int w_i w_j f_s d^3v$. Así:
+    \begin{equation}
+        \frac{\partial}{\partial x_i} \int m_s v_i v_j f_s d^3v = \frac{\partial}{\partial x_i} \left( m_s n_s u_{si} u_{sj} + P_{sij} \right)
+    \end{equation}
+    Expandiendo por la regla del producto:
+    \begin{equation}
+        = m_s u_{sj} \frac{\partial (n_s u_{si})}{\partial x_i} + m_s n_s u_{si} \frac{\partial u_{sj}}{\partial x_i} + \frac{\partial P_{sij}}{\partial x_i}
+    \end{equation}
+
+    \item \textbf{Tercer Término (Fuerza de Lorentz integrada):}
+    Definimos la fuerza de Lorentz como $F_{Li} = q_s(E_i + \epsilon_{ikl} v_k B_l)$. La integral es:
+    \begin{equation}
+        \int v_j F_{Li} \frac{\partial f_s}{\partial v_i} d^3v
+    \end{equation}
+    Aplicamos integración por partes en velocidad:
+    \begin{align}
+        \int v_j F_{Li} \frac{\partial f_s}{\partial v_i} d^3v &= \oint_{\infty} (\dots) dS - \int f_s \frac{\partial (v_j F_{Li})}{\partial v_i} d^3v \nonumber \\
+        &= 0 - \int f_s \left( F_{Li} \frac{\partial v_j}{\partial v_i} + v_j \frac{\partial F_{Li}}{\partial v_i} \right) d^3v
+    \end{align}
+    Como ya demostramos que la divergencia de la fuerza es cero ($\frac{\partial F_{Li}}{\partial v_i} = 0$), y la derivada es $\frac{\partial v_j}{\partial v_i} = \delta_{ji}$, la integral se reduce a:
+    \begin{align}
+        - \int f_s F_{Li} \delta_{ji} d^3v &= - \int f_s F_{Lj} d^3v \nonumber \\
+        &= - q_s \int f_s \left( E_j + \epsilon_{jkl} v_k B_l \right) d^3v \nonumber \\
+        &= - q_s \left( n_s E_j + \epsilon_{jkl} B_l \int v_k f_s d^3v \right) \nonumber \\
+        &= - n_s q_s \left( E_j + (\mathbf{u}_s \times \mathbf{B})_j \right)
+    \end{align}
+\end{enumerate}
+
+Reuniendo todos los términos (1, 2 y 3) de la ecuación integrada:
+\begin{equation}
+    \frac{\partial (m_s n_s u_{sj})}{\partial t} + m_s u_{sj} \frac{\partial (n_s u_{si})}{\partial x_i} + m_s n_s u_{si} \frac{\partial u_{sj}}{\partial x_i} + \frac{\partial P_{sij}}{\partial x_i} - n_s q_s \left( E_j + (\mathbf{u}_s \times \mathbf{B})_j \right) = 0
+\end{equation}
+Expandiendo la derivada temporal del primer término como $\frac{\partial (m_s n_s u_{sj})}{\partial t} = m_s u_{sj} \frac{\partial n_s}{\partial t} + m_s n_s \frac{\partial u_{sj}}{\partial t}$ y agrupando términos:
+\begin{equation}
+    m_s u_{sj} \underbrace{\left( \frac{\partial n_s}{\partial t} + \frac{\partial (n_s u_{si})}{\partial x_i} \right)}_{\text{Ecuación de Continuidad} = 0} + m_s n_s \left( \frac{\partial u_{sj}}{\partial t} + u_{si} \frac{\partial u_{sj}}{\partial x_i} \right) + \frac{\partial P_{sij}}{\partial x_i} = n_s q_s \left( E_j + (\mathbf{u}_s \times \mathbf{B})_j \right)
+\end{equation}
+El primer corchete se anula exactamente debido a la ecuación de continuidad (momento 0). Expresando el resultado final en formato vectorial, obtenemos la \textbf{ecuación de momento lineal de fluidos}:
 \begin{equation}
     m_s n_s \left( \frac{\partial \mathbf{u}_s}{\partial t} + (\mathbf{u}_s \cdot \nabla)\mathbf{u}_s \right) = n_s q_s (\mathbf{E} + \mathbf{u}_s \times \mathbf{B}) - \nabla \cdot \mathbf{P}_s
 \end{equation}
-donde $\mathbf{P}_s$ es el \textbf{tensor de presiones}, definido macroscópicamente a partir de la fluctuación térmica de las velocidades:
+
+\subsection{Momento de Orden Dos: Ecuación de la Energía}
+Para el momento de orden dos, multiplicamos la ecuación de Vlasov por la energía cinética individual de las partículas $\frac{1}{2} m_s v^2$ e integramos en todo el espacio de velocidades $d^3v$:
 \begin{equation}
-    \mathbf{P}_s \equiv m_s \int (\mathbf{v} - \mathbf{u}_s)(\mathbf{v} - \mathbf{u}_s) f_s \, d^3v
+    \int \frac{1}{2} m_s v^2 \frac{\partial f_s}{\partial t} d^3v + \int \frac{1}{2} m_s v^2 \mathbf{v} \cdot \nabla f_s d^3v + \int \frac{1}{2} m_s v^2 \frac{q_s}{m_s} \mathbf{F}_L \cdot \frac{\partial f_s}{\partial \mathbf{v}} d^3v = 0
 \end{equation}
 
-Si la distribución de velocidades es isotrópica en el sistema de referencia del fluido, el tensor de presiones se reduce a una presión escalar $p_s$: $\mathbf{P}_s = p_s \mathbf{I}$, donde $p_s = n_s k_B T_s$. La ecuación toma entonces la forma familiar de la fuerza de Lorentz fluida más el gradiente de presión $-\nabla p_s$.
+Desglosemos cada uno de los términos:
+\begin{enumerate}
+    \item \textbf{Primer Término (Energía Total):}
+    Definimos la densidad de energía cinética total del fluido $\mathcal{E}_s$:
+    \begin{equation}
+        \mathcal{E}_s \equiv \int \frac{1}{2} m_s v^2 f_s d^3v = \frac{1}{2} m_s n_s u_s^2 + \frac{3}{2} p_s
+    \end{equation}
+    donde $p_s$ es la presión escalar media ($p_s = \frac{1}{3} \text{Tr}(\mathbf{P}_s)$). El término es simplemente:
+    \begin{equation}
+        \frac{\partial \mathcal{E}_s}{\partial t}
+    \end{equation}
+
+    \item \textbf{Segundo Término (Flujo de Energía):}
+    Extraemos el gradiente espacial:
+    \begin{equation}
+        \nabla \cdot \int \frac{1}{2} m_s v^2 \mathbf{v} f_s d^3v = \nabla \cdot \mathbf{Q}_s^{total}
+    \end{equation}
+    Para entender el flujo de energía $\mathbf{Q}_s^{total}$, hacemos la descomposición en velocidad peculiar $\mathbf{v} = \mathbf{u}_s + \mathbf{w}$:
+    \begin{align}
+        \mathbf{Q}_s^{total} &= \int \frac{1}{2} m_s (u_s^2 + 2\mathbf{u}_s \cdot \mathbf{w} + w^2)(\mathbf{u}_s + \mathbf{w}) f_s d^3v \nonumber \\
+        &= \int \frac{1}{2} m_s \left[ u_s^2 \mathbf{u}_s + w^2 \mathbf{u}_s + 2(\mathbf{u}_s \cdot \mathbf{w})\mathbf{u}_s + u_s^2 \mathbf{w} + w^2 \mathbf{w} + 2(\mathbf{u}_s \cdot \mathbf{w})\mathbf{w} \right] f_s d^3v
+    \end{align}
+    Las integrales de los términos lineales en $\mathbf{w}$ se anulan ($\int \mathbf{w} f_s d^3v = 0$). Los términos sobrevivientes son:
+    \begin{equation}
+        \mathbf{Q}_s^{total} = \frac{1}{2} m_s n_s u_s^2 \mathbf{u}_s + \mathbf{u}_s \cdot \mathbf{P}_s + \frac{3}{2} p_s \mathbf{u}_s + \mathbf{q}_s
+    \end{equation}
+    donde $\mathbf{P}_s$ es el tensor de presiones y $\mathbf{q}_s \equiv \int \frac{1}{2} m_s w^2 \mathbf{w} f_s d^3v$ es el vector de flujo de calor del fluido. Por lo tanto, el flujo de energía total se compone del flujo macroscópico de energía cinética y entalpía, y del flujo microscópico de calor.
+
+    \item \textbf{Tercer Término (Trabajo de Lorentz):}
+    La integral es:
+    \begin{equation}
+        \frac{1}{2} q_s \int v^2 F_{Li} \frac{\partial f_s}{\partial v_i} d^3v
+    \end{equation}
+    Aplicamos integración por partes en velocidad:
+    \begin{align}
+        &= -\frac{1}{2} q_s \int f_s \frac{\partial}{\partial v_i} \left( v^2 F_{Li} \right) d^3v \nonumber \\
+        &= -\frac{1}{2} q_s \int f_s \left( \frac{\partial v^2}{\partial v_i} F_{Li} + v^2 \frac{\partial F_{Li}}{\partial v_i} \right) d^3v
+    \end{align}
+    Como $\frac{\partial F_{Li}}{\partial v_i} = 0$ y $\frac{\partial v^2}{\partial v_i} = \frac{\partial (v_j v_j)}{\partial v_i} = 2 v_j \delta_{ji} = 2 v_i$, la integral es:
+    \begin{align}
+        &= - q_s \int f_s v_i F_{Li} d^3v = - q_s \int f_s \mathbf{v} \cdot \left( \mathbf{E} + \mathbf{v} \times \mathbf{B} \right) d^3v \nonumber \\
+        &= - q_s \int f_s \left( \mathbf{v} \cdot \mathbf{E} + 0 \right) d^3v \nonumber \\
+        &= - q_s \mathbf{E} \cdot \int \mathbf{v} f_s d^3v = - n_s q_s \mathbf{E} \cdot \mathbf{u}_s
+    \end{align}
+    puesto que el término magnético $\mathbf{v} \cdot (\mathbf{v} \times \mathbf{B}) = 0$ de forma exacta.
+\end{enumerate}
+
+Juntando los tres términos, obtenemos la \textbf{ecuación de conservación de energía del fluido}:
+\begin{equation}
+    \frac{\partial \mathcal{E}_s}{\partial t} + \nabla \cdot \mathbf{Q}_s^{total} = n_s q_s \mathbf{E} \cdot \mathbf{u}_s
+\end{equation}
+donde el lado derecho representa la disipación térmica o calentamiento Joule de las cargas en interacción con el campo eléctrico del plasma.
 
 \subsection{El Problema del Cierre (Closure Problem)}
 Al analizar este procedimiento se revela una dificultad matemática intrínseca:
@@ -187,35 +386,72 @@ Esto significa que hay más partículas ligeramente más lentas que la onda que 
     \label{fig:lineal}
 \end{figure}
 
-\subsection{Esquema Matemático}
-Para derivar el amortiguamiento de Landau, partimos de las ecuaciones de Vlasov y Poisson linealizadas en 1D para electrones (con iones inmóviles de fondo):
+\subsection{Esquema Matemático Detallado}
+Para formalizar analíticamente el amortiguamiento de Landau, partimos de las ecuaciones de Vlasov y Poisson linealizadas en 1D para electrones, asumiendo un fondo de iones estáticos e inmóviles ($f_{0i} = n_0 \delta(v)$):
 \begin{align}
-    \frac{\partial f_1}{\partial t} + v \frac{\partial f_1}{\partial x} - \frac{e}{m_e} E_1 \frac{\partial f_0}{\partial v} &= 0 \\
-    \frac{\partial E_1}{\partial x} &= -\frac{e}{\epsilon_0} \int f_1 \, dv
+    \frac{\partial f_{1e}}{\partial t} + v \frac{\partial f_{1e}}{\partial x} - \frac{e}{m_e} E_1 \frac{\partial f_{0e}}{\partial v} &= 0 \label{eq:vlasov_lin} \\
+    \frac{\partial E_1}{\partial x} &= -\frac{e}{\epsilon_0} \int_{-\infty}^{\infty} f_{1e} \, dv \label{eq:poisson_lin}
 \end{align}
 
-Asumiendo una dependencia armónica de la forma $\exp(i(kx - \omega t))$ con una frecuencia compleja $\omega = \omega_r + i\gamma$ (donde $\gamma$ representa la tasa de crecimiento o amortiguamiento):
+Propagamos una perturbación armónica de la forma:
+\begin{align}
+    f_{1e}(x, v, t) &= f_{1e}(v) \exp(i(kx - \omega t)) \\
+    E_1(x, t) &= E_1 \exp(i(kx - \omega t))
+\end{align}
+donde la frecuencia angular es una cantidad compleja $\omega = \omega_r + i\gamma$. Sustituyendo esto en la ecuación de Vlasov linealizada \eqref{eq:vlasov_lin}:
 \begin{equation}
-    f_1(v) = -i \frac{e}{m_e} E_1 \frac{\partial f_0 / \partial v}{\omega - kv}
+    -i\omega f_{1e}(v) + ikv f_{1e}(v) = \frac{e}{m_e} E_1 \frac{\partial f_{0e}}{\partial v} \implies f_{1e}(v) = -i \frac{e}{m_e} E_1 \frac{\partial f_{0e} / \partial v}{\omega - kv}
 \end{equation}
 
-Sustituyendo esto en la ecuación de Poisson obtenemos la relación de dispersión dieléctrica:
+Sustituyendo $f_{1e}(v)$ en la ecuación de Poisson \eqref{eq:poisson_lin} linealizada:
 \begin{equation}
-    \epsilon(k, \omega) \equiv 1 - \frac{\omega_{pe}^2}{k^2 n_0} \int_{-\infty}^{\infty} \frac{\partial f_0 / \partial v}{v - \omega/k} \, dv = 0
+    ik E_1 = -\frac{e}{\epsilon_0} \int_{-\infty}^{\infty} \left[ -i \frac{e}{m_e} E_1 \frac{\partial f_{0e} / \partial v}{\omega - kv} \right] dv \implies ik E_1 = i \frac{e^2}{\epsilon_0 m_e} E_1 \int_{-\infty}^{\infty} \frac{\partial f_{0e} / \partial v}{\omega - kv} dv
 \end{equation}
-
-La integral presenta una singularidad matemática (un polo) en la velocidad de resonancia $v = \omega/k$. Landau demostró que la integración debe realizarse a lo largo de un contorno en el plano complejo de velocidades que pase por debajo del polo (el \textbf{Contorno de Landau}). 
-
-Para amortiguamiento débil ($|\gamma| \ll \omega_r$), se utiliza la identidad de Sokhotski-Plemelj para evaluar la integral cerca del eje real:
+Dividiendo entre $ik E_1$ (para perturbaciones de campo no nulas $E_1 \neq 0$), obtenemos la relación de dispersión dieléctrica linealizada $\epsilon(k, \omega) = 0$:
 \begin{equation}
-    \lim_{\gamma \to 0^+} \frac{1}{v - \omega/k} = \mathcal{P}\left(\frac{1}{v - \omega_r/k}\right) + i\pi \delta\left(v - \frac{\omega_r}{k}\right)
+    \epsilon(k, \omega) \equiv 1 - \frac{\omega_{pe}^2}{k^2 n_0} \int_{-\infty}^{\infty} \frac{\partial f_{0e} / \partial v}{v - \omega/k} \, dv = 0 \label{eq:rel_disp}
 \end{equation}
-donde $\mathcal{P}$ denota el valor principal de Cauchy. Evaluando las partes real e imaginaria de la relación de dispersión, se deduce la tasa de amortiguamiento de Landau $\gamma$:
-\begin{equation}
-    \gamma \approx \left. \frac{\pi}{2} \frac{\omega_{pe}^3}{k^2 n_0} \frac{\partial f_0}{\partial v} \right|_{v = \omega_r/k}
-\end{equation}
+donde $\omega_{pe}^2 \equiv \frac{n_0 e^2}{\epsilon_0 m_e}$ es la frecuencia de plasma electrónica.
 
-Como $\partial f_0 / \partial v < 0$ para una maxwelliana, $\gamma < 0$, lo que confirma el amortiguamiento de la perturbación.
+Esta integral posee una singularidad (polo) en la velocidad de resonancia $v = \omega/k$. Si resolvemos la integral por el eje real para una onda amortiguada ($\gamma < 0$), el polo cruza el contorno y la integral diverge. Landau demostró que la integración de velocidades debe realizarse siguiendo una trayectoria analíticamente extendida en el plano complejo de velocidades $v$ que pase por debajo de la singularidad (el \textbf{Contorno de Landau}).
+
+Para analizar el límite de amortiguamiento débil ($|\gamma| \ll \omega_r$), deformamos el contorno utilizando el teorema de Sokhotski-Plemelj para evaluar la integral del polo singular en el eje real de velocidades:
+\begin{equation}
+    \lim_{\gamma \to 0^+} \frac{1}{v - (\omega_r/k + i\gamma/k)} = \mathcal{P}\left( \frac{1}{v - \omega_r/k} \right) + i\pi \delta\left( v - \frac{\omega_r}{k} \right)
+\end{equation}
+Sustituyendo esta identidad en la relación de dispersión \eqref{eq:rel_disp}, dividimos la función dieléctrica en partes real e imaginaria, $\epsilon(k, \omega) = \epsilon_r(k, \omega_r) + i\epsilon_i(k, \omega_r)$:
+\begin{align}
+    \epsilon_r(k, \omega_r) &= 1 - \frac{\omega_{pe}^2}{k^2 n_0} \mathcal{P} \int_{-\infty}^{\infty} \frac{\partial f_{0e} / \partial v}{v - \omega_r/k} \, dv \\
+    \epsilon_i(k, \omega_r) &= -\pi \frac{\omega_{pe}^2}{k^2 n_0} \left. \frac{\partial f_{0e}}{\partial v} \right|_{v = \omega_r/k}
+\end{align}
+
+Para obtener la tasa de amortiguamiento $\gamma$, realizamos una expansión de Taylor de la relación de dispersión alrededor del eje real de frecuencias $\omega = \omega_r + i\gamma$:
+\begin{equation}
+    \epsilon(k, \omega_r + i\gamma) \approx \epsilon_r(k, \omega_r) + i\gamma \frac{\partial \epsilon_r}{\partial \omega_r} + i \epsilon_i(k, \omega_r) = 0
+\end{equation}
+Igualando las partes real e imaginaria a cero por separado:
+\begin{enumerate}
+    \item \textbf{Parte Real ($\epsilon_r(k, \omega_r) = 0$):}
+    Para una distribución maxwelliana y en el límite de longitudes de onda larga ($k v_{th} \ll \omega_{pe}$), aproximamos el denominador de la integral del valor principal por expansión en serie:
+    \begin{equation}
+        \frac{1}{v - \omega_r/k} = -\frac{k}{\omega_r} \left( 1 - \frac{kv}{\omega_r} \right)^{-1} \approx -\frac{k}{\omega_r} \left( 1 + \frac{kv}{\omega_r} + \frac{k^2 v^2}{\omega_r^2} + 3\frac{k^3 v^3}{\omega_r^3} + \dots \right)
+    \end{equation}
+    Sustituyendo esto en la integral e integrando por partes para una Maxwelliana, obtenemos:
+    \begin{equation}
+        \epsilon_r(k, \omega_r) \approx 1 - \frac{\omega_{pe}^2}{\omega_r^2} \left( 1 + 3 \frac{k^2 v_{th}^2}{\omega_r^2} \right) = 0 \implies \omega_r^2 \approx \omega_{pe}^2 + 3 k^2 v_{th}^2
+    \end{equation}
+    donde $v_{th}^2 \equiv k_B T_e / m_e$ es la velocidad térmica electrónica. Esta es la relación de dispersión de las ondas de Bohm-Gross. La derivada de la parte real respecto a la frecuencia es:
+    \begin{equation}
+        \frac{\partial \epsilon_r}{\partial \omega_r} \approx \frac{2\omega_{pe}^2}{\omega_r^3} \approx \frac{2}{\omega_{pe}}
+    \end{equation}
+    
+    \item \textbf{Parte Imaginaria ($\gamma \frac{\partial \epsilon_r}{\partial \omega_r} + \epsilon_i(k, \omega_r) = 0$):}
+    Despejando la tasa de crecimiento/amortiguamiento $\gamma$:
+    \begin{equation}
+        \gamma = -\frac{\epsilon_i(k, \omega_r)}{\partial \epsilon_r / \partial \omega_r} = -\frac{-\pi \frac{\omega_{pe}^2}{k^2 n_0} \left. \frac{\partial f_{0e}}{\partial v} \right|_{v = \omega_r/k}}{\frac{2}{\omega_{pe}}} = \left. \frac{\pi}{2} \frac{\omega_{pe}^3}{k^2 n_0} \frac{\partial f_{0e}}{\partial v} \right|_{v = \omega_r/k}
+    \end{equation}
+\end{enumerate}
+Esta es la célebre fórmula de la tasa de amortiguamiento de Landau. Puesto que en una distribución maxwelliana la pendiente en velocidades altas $\partial f_{0e} / \partial v$ en la velocidad de fase resonante $v = \omega_r/k$ es negativa, la tasa $\gamma$ resulta ser negativa ($\gamma < 0$), lo que demuestra analíticamente el decaimiento exponencial de la amplitud de la onda.
 
 \section{Aplicación: La Inestabilidad de Doble Haz}
 Si en lugar de tener una única maxwelliana, la función de distribución posee zonas donde la derivada respecto a la velocidad es positiva:

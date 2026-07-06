@@ -41,9 +41,9 @@
 \setbeamerfont{institute}{size=\tiny}
 
 \title{Descripción Cinética de los Plasmas}
-\subtitle{El nexo fundamental entre partículas individuales y modelos de fluidos (MHD)}
-\author{Curso de Dinámica de Plasmas (MHD)}
-\institute{Exposición de Clase}
+\subtitle{}
+\author{Robinzon Rogel}
+\institute{Escuela Politecnica Nacional- Facultad de Ciencias}
 \date{\today}
 
 \begin{document}
@@ -57,11 +57,12 @@
 \begin{frame}[plain]
     \centering
     \vspace{1.5cm}
-    {\Huge\color{white}\bfseries Descripción Cinética \\ de los Plasmas}\\[0.4cm]
-    {\large\color{tealaccent} El nexo fundamental entre partículas y fluidos (MHD)}\\[1cm]
+    {\Huge\color{white}\bfseries \inserttitle}\\[0.4cm]
+    \ifx\insertsubtitle\empty\else{\large\color{tealaccent} \insertsubtitle}\\[0.5cm]\fi
     \hrule height 1.5pt \hfill\\[0.8cm]
-    {\normalsize\color{white} Exposición de Temas de Dinámica de Plasmas}\\[0.2cm]
-    {\small\color{gray} \today}
+    {\normalsize\color{white} \insertauthor}\\[0.2cm]
+    {\small\color{tealaccent} \insertinstitute}\\[0.2cm]
+    {\small\color{gray} \insertdate}
 \end{frame}
 }
 
@@ -75,7 +76,7 @@
                 \item Presupone \textbf{equilibrio termodinámico local} (distribución maxwelliana).
                 \item Requiere colisiones muy frecuentes para validez física.
             \end{itemize}
-            
+
             \vspace{0.3cm}
             \textbf{El Límite ``Collisionless'':}
             \begin{itemize}
@@ -84,7 +85,7 @@
                 \item Las partículas interactúan mediante campos colectivos promedio de largo alcance.
             \end{itemize}
         \end{column}
-        
+
         \begin{column}{0.4\textwidth}
             \begin{block}{Deficiencia de Fluidos}
                 Los fluidos no pueden capturar:
@@ -98,6 +99,45 @@
     \end{columns}
 \end{frame}
 
+% 2b. PIONEROS DE LA FÍSICA DE PLASMAS CINÉTICA
+\begin{frame}{1. Pioneros de la Física de Plasmas Cinética}
+    \begin{columns}
+        \begin{column}{0.48\textwidth}
+            \textbf{Contribuciones Históricas:}
+            \begin{itemize}
+                \item \textbf{Ludwig Boltzmann:} Sentó las bases de la mecánica estadística y la ecuación de transporte colisional.
+                \item \textbf{Anatoly Vlasov:} Introdujo la descripción autoconsistente para fuerzas electromagnéticas colectivas de largo alcance sin colisiones (1938).
+                \item \textbf{Lev Landau:} Resolvió matemáticamente la interacción resonante onda-partícula y el amortiguamiento no colisional (1946).
+            \end{itemize}
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+            \begin{block}{El Cambio de Paradigma}
+                La teoría cinética pasa de analizar partículas como puntos discretos con choques mecánicos, a modelar una densidad continua en el espacio de fases acoplada a campos de Maxwell.
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% 2c. PARÁMETROS CINÉTICOS FUNDAMENTALES
+\begin{frame}{1. Parámetros Cinéticos Fundamentales}
+    La validez del límite cinético sin colisiones está regida por tres escalas características:
+    \begin{itemize}
+        \item \textbf{Longitud de Debye ($\lambda_D$):} Escala espacial de blindaje electrostático.
+              \begin{equation*}
+                  \lambda_D = \sqrt{\frac{\epsilon_0 k_B T_e}{n_e e^2}}
+              \end{equation*}
+        \item \textbf{Frecuencia de Plasma ($\omega_{pe}$):} Escala temporal de oscilación colectiva.
+              \begin{equation*}
+                  \omega_{pe} = \sqrt{\frac{n_e e^2}{\epsilon_0 m_e}}
+              \end{equation*}
+        \item \textbf{Parámetro de Plasma ($N_D$):} Número de partículas en la esfera de Debye.
+              \begin{equation*}
+                  N_D = n_e \lambda_D^3 \gg 1 \implies \text{Interacciones colectivas dominan sobre colisiones binarias.}
+              \end{equation*}
+    \end{itemize}
+\end{frame}
+
 % 3. EL ESPACIO DE FASES y LA FUNCIÓN DE DISTRIBUCIÓN
 \begin{frame}{2. El Espacio de Fases y la Función de Distribución}
     \begin{columns}
@@ -105,17 +145,17 @@
             \begin{itemize}
                 \item \textbf{Espacio de Fases:} Espacio continuo de 6 dimensiones $(\mathbf{x}, \mathbf{v})$ para describir la posición y velocidad de las partículas.
                 \item \textbf{Función de Distribución} $f_s(\mathbf{x}, \mathbf{v}, t)$:
-                \begin{equation*}
-                    dN_s = f_s(\mathbf{x}, \mathbf{v}, t) \, d^3x \, d^3v
-                \end{equation*}
-                Define el número de partículas de la especie $s$ en el volumen diferencial en $t$.
+                      \begin{equation*}
+                          dN_s = f_s(\mathbf{x}, \mathbf{v}, t) \, d^3x \, d^3v
+                      \end{equation*}
+                      Define el número de partículas de la especie $s$ en el volumen diferencial en $t$.
                 \item \textbf{Densidad Macroscópica} $n_s(\mathbf{x},t)$:
-                \begin{equation*}
-                    n_s(\mathbf{x}, t) = \int f_s(\mathbf{x}, \mathbf{v}, t) \, d^3v
-                \end{equation*}
+                      \begin{equation*}
+                          n_s(\mathbf{x}, t) = \int f_s(\mathbf{x}, \mathbf{v}, t) \, d^3v
+                      \end{equation*}
             \end{itemize}
         \end{column}
-        
+
         \begin{column}{0.45\textwidth}
             \begin{block}{Propiedades}
                 \begin{itemize}
@@ -128,6 +168,41 @@
     \end{columns}
 \end{frame}
 
+% 3b. LA ECUACIÓN DE KLIMONTOVICH
+\begin{frame}{2. La Ecuación de Klimontovich}
+    \textbf{Descripción Discreta Exacta (Sistema de $N$ partículas):}
+    Función de distribución micro-exacta en el espacio de fases:
+    \begin{equation*}
+        F_s^{micro}(\mathbf{x},\mathbf{v},t) = \sum_{j=1}^{N} \delta(\mathbf{x} - \mathbf{x}_j(t)) \delta(\mathbf{v} - \mathbf{v}_j(t))
+    \end{equation*}
+    La evolución exacta sin aproximaciones está dada por la \textbf{ecuación de Klimontovich}:
+    \begin{equation*}
+        \frac{\partial F_s^{micro}}{\partial t} + \mathbf{v} \cdot \nabla F_s^{micro} + \frac{q_s}{m_s} (\mathbf{E}^{m} + \mathbf{v} \times \mathbf{B}^{m}) \cdot \frac{\partial F_s^{micro}}{\partial \mathbf{v}} = 0
+    \end{equation*}
+
+    \begin{block}{Promedio de Ensamble y Límite Continuo}
+        $F_s^{micro}$ contiene todas las fluctuaciones discretas de corto alcance (colisiones). Al promediar sobre un ensamble estadístico de Gibbs, obtenemos la función de distribución continua suave: $f_s = \langle F_s^{micro} \rangle$.
+    \end{block}
+\end{frame}
+
+% 3c. OPERADORES DE COLISIÓN ALTERNATIVOS
+\begin{frame}{2. Operadores de Colisión Alternativos}
+    Al promediar Klimontovich, las correlaciones a corta distancia dan origen al término de colisión:
+    \begin{equation*}
+        \left( \frac{\partial f_s}{\partial t} \right)_{col} = - \frac{q_s}{m_s} \left\langle \delta \mathbf{E} \cdot \frac{\partial \delta F_s}{\partial \mathbf{v}} \right\rangle
+    \end{equation*}
+    \begin{itemize}
+        \item \textbf{Operador de Fokker-Planck:} Modela colisiones Coulombianas acumulativas de ángulo pequeño (difusión y arrastre en velocidad).
+              \begin{equation*}
+                  \left( \frac{\partial f_s}{\partial t} \right)_{col} = -\frac{\partial}{\partial v_i} (A_i f_s) + \frac{\partial^2}{\partial v_i \partial v_j} (D_{ij} f_s)
+              \end{equation*}
+        \item \textbf{Modelo BGK / Krook:} Relajación rápida al equilibrio local con tiempo característico $\tau$.
+              \begin{equation*}
+                  \left( \frac{\partial f_s}{\partial t} \right)_{col} = -\frac{f_s - f_{Ms}}{\tau}
+              \end{equation*}
+    \end{itemize}
+\end{frame}
+
 % 4. ECUACIONES CINÉTICAS (Klimontovich, Boltzmann y Vlasov)
 \begin{frame}{3. Ecuaciones Cinéticas: Boltzmann y Vlasov}
     \begin{block}{Ecuación de Boltzmann}
@@ -135,40 +210,40 @@
             \frac{\partial f_s}{\partial t} + \mathbf{v} \cdot \nabla f_s + \frac{q_s}{m_s} (\mathbf{E} + \mathbf{v} \times \mathbf{B}) \cdot \frac{\partial f_s}{\partial \mathbf{v}} = \left( \frac{\partial f_s}{\partial t} \right)_{col}
         \end{equation*}
     \end{block}
-    
+
     \vspace{0.2cm}
     \textbf{Ecuación de Vlasov (Límite sin colisiones):}
     \begin{itemize}
         \item Cuando las colisiones binarias se anulan: $\left( \frac{\partial f_s}{\partial t} \right)_{col} = 0$.
         \item \textbf{Teorema de Liouville:} La densidad en el espacio de fases se conserva a lo largo de las trayectorias de las partículas (fluido incompresible en espacio de fases):
-        \begin{equation*}
-            \frac{d f_s}{d t} = 0
-        \end{equation*}
+              \begin{equation*}
+                  \frac{d f_s}{d t} = 0
+              \end{equation*}
     \end{itemize}
 \end{frame}
 
 % 5. EL SISTEMA AUTO-CONSISTENTE VLASOV-MAXWELL
 \begin{frame}{3. Ecuaciones Cinéticas: Auto-consistencia Vlasov-Maxwell}
     La dinámica es no lineal y acoplada a través de las fuentes de carga y corriente:
-    
+
     \begin{columns}
         \begin{column}{0.48\textwidth}
             \textbf{Fuentes Macroscópicas:}
             \begin{align*}
-                \rho_e(\mathbf{x}, t) &= \sum_{s} q_s \int f_s(\mathbf{x}, \mathbf{v}, t) \, d^3v \\
-                \mathbf{J}(\mathbf{x}, t) &= \sum_{s} q_s \int \mathbf{v} f_s(\mathbf{x}, \mathbf{v}, t) \, d^3v
+                \rho_e(\mathbf{x}, t)     & = \sum_{s} q_s \int f_s(\mathbf{x}, \mathbf{v}, t) \, d^3v            \\
+                \mathbf{J}(\mathbf{x}, t) & = \sum_{s} q_s \int \mathbf{v} f_s(\mathbf{x}, \mathbf{v}, t) \, d^3v
             \end{align*}
             Estas fuentes determinan los campos electromagnéticos colectivos $\mathbf{E}$ y $\mathbf{B}$ mediante las \textbf{ecuaciones de Maxwell}.
         \end{column}
-        
+
         \begin{column}{0.48\textwidth}
             \begin{block}{Esquema de Acoplamiento}
                 \begin{equation*}
-                \begin{array}{ccc}
-                f_s(\mathbf{x}, \mathbf{v}, t) & \longrightarrow & \rho_e, \mathbf{J} \\
-                \uparrow & & \downarrow \\
-                \text{Fuerza de Lorentz} & \longleftarrow & \mathbf{E}, \mathbf{B} \text{ (Maxwell)}
-                \end{array}
+                    \begin{array}{ccc}
+                        f_s(\mathbf{x}, \mathbf{v}, t) & \longrightarrow & \rho_e, \mathbf{J}                       \\
+                        \uparrow                       &                 & \downarrow                               \\
+                        \text{Fuerza de Lorentz}       & \longleftarrow  & \mathbf{E}, \mathbf{B} \text{ (Maxwell)}
+                    \end{array}
                 \end{equation*}
                 Este lazo de retroalimentación origina ondas e inestabilidades complejas en el plasma.
             \end{block}
@@ -179,21 +254,99 @@
 % 6. DERIVACIÓN DE LAS ECUACIONES DE FLUIDOS (MOMENTOS)
 \begin{frame}{4. De la Teoría Cinética a los Fluidos (Momentos)}
     Si integramos la ecuación de Vlasov multiplicada por $1, m_s\mathbf{v}, m_s v^2/2$, obtenemos las ecuaciones de fluidos:
-    
+
     \begin{itemize}
         \item \textbf{Momento de orden 0 ($1 \cdot d^3v$): Ecuación de Continuidad}
-        \begin{equation*}
-            \frac{\partial n_s}{\partial t} + \nabla \cdot (n_s \mathbf{u}_s) = 0 \quad \text{donde} \quad \mathbf{u}_s = \frac{1}{n_s} \int \mathbf{v} f_s d^3v
-        \end{equation*}
+              \begin{equation*}
+                  \frac{\partial n_s}{\partial t} + \nabla \cdot (n_s \mathbf{u}_s) = 0 \quad \text{donde} \quad \mathbf{u}_s = \frac{1}{n_s} \int \mathbf{v} f_s d^3v
+              \end{equation*}
         \item \textbf{Momento de orden 1 ($m_s \mathbf{v} \cdot d^3v$): Conservación del Momento Lineal}
-        \begin{equation*}
-            m_s n_s \left( \frac{\partial \mathbf{u}_s}{\partial t} + (\mathbf{u}_s \cdot \nabla)\mathbf{u}_s \right) = n_s q_s (\mathbf{E} + \mathbf{u}_s \times \mathbf{B}) - \nabla \cdot \mathbf{P}_s
-        \end{equation*}
-        donde el tensor de presiones se define como:
-        \begin{equation*}
-            \mathbf{P}_s = m_s \int (\mathbf{v} - \mathbf{u}_s)(\mathbf{v} - \mathbf{u}_s) f_s d^3v
-        \end{equation*}
+              \begin{equation*}
+                  m_s n_s \left( \frac{\partial \mathbf{u}_s}{\partial t} + (\mathbf{u}_s \cdot \nabla)\mathbf{u}_s \right) = n_s q_s (\mathbf{E} + \mathbf{u}_s \times \mathbf{B}) - \nabla \cdot \mathbf{P}_s
+              \end{equation*}
+              donde el tensor de presiones se define como:
+              \begin{equation*}
+                  \mathbf{P}_s = m_s \int (\mathbf{v} - \mathbf{u}_s)(\mathbf{v} - \mathbf{u}_s) f_s d^3v
+              \end{equation*}
     \end{itemize}
+\end{frame}
+
+% 6b. DEDUCCIÓN DEL MOMENTO 0 (CONTINUIDAD)
+\begin{frame}{4. Deducción del Momento 0: Conservación de Masa}
+    Al integrar la ec. de Vlasov sobre $d^3v$:
+    \begin{equation*}
+        \int \frac{\partial f_s}{\partial t} d^3v + \int \mathbf{v} \cdot \nabla f_s d^3v + \frac{q_s}{m_s} \int (\mathbf{E} + \mathbf{v} \times \mathbf{B}) \cdot \frac{\partial f_s}{\partial \mathbf{v}} d^3v = 0
+    \end{equation*}
+    \begin{columns}
+        \begin{column}{0.48\textwidth}
+            \textbf{Análisis de Términos:}
+            \begin{enumerate}
+                \item \textbf{Derivada Temporal:} $\mathbf{v}$ y $t$ son independientes:
+                      \begin{equation*}
+                          \int \frac{\partial f_s}{\partial t} d^3v = \frac{\partial}{\partial t} \int f_s d^3v = \frac{\partial n_s}{\partial t}
+                      \end{equation*}
+                \item \textbf{Término Convectivo:} $\mathbf{v}$ y $\mathbf{x}$ son independientes:
+                      \begin{equation*}
+                          \int \mathbf{v} \cdot \nabla f_s d^3v = \nabla \cdot \int \mathbf{v} f_s d^3v = \nabla \cdot (n_s \mathbf{u}_s)
+                      \end{equation*}
+            \end{enumerate}
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Término de Fuerza}
+                Integrando por partes en velocidad:
+                \begin{equation*}
+                    \int \mathbf{F}_L \cdot \frac{\partial f_s}{\partial \mathbf{v}} d^3v = - \int f_s \dots \text{donde } \nabla_v \cdot \mathbf{F}_L = 0
+                \end{equation*}
+                La divergencia de Lorentz $\nabla_v \cdot (\mathbf{E} + \mathbf{v} \times \mathbf{B}) = 0$ y $f_s \to 0$ en $|\mathbf{v}| \to \infty$.
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% 6c. DEDUCCIÓN DEL MOMENTO 1 (MOMENTO LINEAL)
+\begin{frame}{4. Deducción del Momento 1: Conservación de Momento}
+    Multiplicando Vlasov por $m_s \mathbf{v}$ e integrando en $d^3v$, definimos la fluctuación térmica $\mathbf{w} \equiv \mathbf{v} - \mathbf{u}_s$:
+    \begin{itemize}
+        \item \textbf{Término Convectivo (Desglose):}
+              \begin{align*}
+                  \int m_s \mathbf{v} (\mathbf{v} \cdot \nabla f_s) d^3v &= \nabla \cdot \left( m_s \int \mathbf{v}\mathbf{v} f_s d^3v \right) \\
+                  &= \nabla \cdot (m_s n_s \mathbf{u}_s\mathbf{u}_s) + \nabla \cdot \mathbf{P}_s
+              \end{align*}
+              donde $\mathbf{P}_s = m_s \int \mathbf{w}\mathbf{w} f_s d^3v$ es el \textbf{Tensor de Presiones}.
+        \item \textbf{Término de Fuerza de Lorentz (Integrado):}
+              \begin{equation*}
+                  \int \mathbf{v} \left( \mathbf{F}_L \cdot \frac{\partial f_s}{\partial \mathbf{v}} \right) d^3v = - n_s q_s (\mathbf{E} + \mathbf{u}_s \times \mathbf{B})
+              \end{equation*}
+    \end{itemize}
+    Uniendo todo, obtenemos la ecuación de Navier-Stokes del plasma.
+\end{frame}
+
+% 6d. MOMENTO DE ORDEN DOS (ECUACIÓN DE ENERGÍA)
+\begin{frame}{4. Momento 2: Conservación de la Energía}
+    Multiplicando la ecuación de Vlasov por $\frac{1}{2} m_s v^2$ e integrando sobre $d^3v$, se obtiene:
+    \begin{equation*}
+        \frac{\partial}{\partial t} \left( \frac{1}{2} m_s n_s u_s^2 + \frac{3}{2} p_s \right) + \nabla \cdot \left[ \left( \frac{1}{2} m_s n_s u_s^2 + \frac{5}{2} p_s \right) \mathbf{u}_s + \mathbf{P}_s \cdot \mathbf{u}_s + \mathbf{Q}_s \right] = n_s q_s \mathbf{E} \cdot \mathbf{u}_s
+    \end{equation*}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \textbf{Significado Físico:}
+            \begin{itemize}
+                \item El lado derecho representa el calentamiento Joule ($\mathbf{J} \cdot \mathbf{E}$).
+                \item El flujo de energía se compone de energía cinética promedio, entalpía fluida, trabajo viscoso y flujo de calor.
+            \end{itemize}
+        \end{column}
+
+        \begin{column}{0.45\textwidth}
+            \begin{block}{El Flujo de Calor $\mathbf{Q}_s$}
+                Momento de orden 3:
+                \begin{equation*}
+                    \mathbf{Q}_s = \frac{1}{2} m_s \int (\mathbf{v} - \mathbf{u}_s)^2 (\mathbf{v} - \mathbf{u}_s) f_s d^3v
+                \end{equation*}
+                ¡Mide el transporte asimétrico de energía por fluctuaciones térmicas!
+            \end{block}
+        \end{column}
+    \end{columns}
 \end{frame}
 
 % 7. EL PROBLEMA DEL CIERRE (CLOSURE PROBLEM)
@@ -208,15 +361,15 @@
             \end{itemize}
             Para resolver el sistema, debemos truncar e introducir una relación de \textbf{cierre} artificial.
         \end{column}
-        
+
         \begin{column}{0.45\textwidth}
             \begin{block}{Cierres Típicos}
                 \begin{itemize}
                     \item \textbf{Aproximación Fría:} $T_s \approx 0 \implies \mathbf{P}_s \approx 0$.
                     \item \textbf{Cierre Termodinámico:} Suponer comportamiento adiabático o isotérmico:
-                    \begin{equation*}
-                        p n^{-\gamma} = \text{constante}
-                    \end{equation*}
+                          \begin{equation*}
+                              p n^{-\gamma} = \text{constante}
+                          \end{equation*}
                     \item \textbf{Cierre de Braginskii:} Flujo de calor viscoso dependiente de conductividad térmica y gradientes de temperatura (en plasmas colisionales).
                 \end{itemize}
             \end{block}
@@ -227,7 +380,7 @@
 % 8. AMORTIGUAMIENTO DE LANDAU: ANALOGÍA
 \begin{frame}{5. Fenómeno Cinético: Amortiguamiento de Landau}
     \textbf{¿Qué es?} Decaimiento de perturbaciones de onda electrostáticas en un plasma colisionless (sin pérdidas óhmicas ni viscosas).
-    
+
     \begin{columns}
         \begin{column}{0.55\textwidth}
             \textbf{La Analogía del Surfista (Interacción Resonante):}
@@ -238,7 +391,7 @@
                 \item \textbf{Partículas rápidas ($v > v_{ph}$):} Son frenadas por la onda, entregándole energía a la onda.
             \end{itemize}
         \end{column}
-        
+
         \begin{column}{0.4\textwidth}
             \begin{block}{Resultado Neto}
                 Si la función de distribución decae térmicamente:
@@ -257,29 +410,78 @@
     \begin{equation*}
         \epsilon(k, \omega) \equiv 1 - \frac{\omega_{pe}^2}{k^2 n_0} \int_{-\infty}^{\infty} \frac{\partial f_0 / \partial v}{v - \omega/k} \, dv = 0
     \end{equation*}
-    
+
     \begin{columns}
         \begin{column}{0.5\textwidth}
             \begin{itemize}
                 \item La integral tiene un polo en $v = \omega/k$.
                 \item Se resuelve usando el \textbf{Contorno de Landau} en el plano complejo.
                 \item Para amortiguamiento débil ($\gamma \ll \omega_r$):
-                \begin{equation*}
-                    \gamma \approx \left. \frac{\pi}{2} \frac{\omega_{pe}^3}{k^2 n_0} \frac{\partial f_0}{\partial v} \right|_{v = \omega_r/k}
-                \end{equation*}
+                      \begin{equation*}
+                          \gamma \approx \left. \frac{\pi}{2} \frac{\omega_{pe}^3}{k^2 n_0} \frac{\partial f_0}{\partial v} \right|_{v = \omega_r/k}
+                      \end{equation*}
             \end{itemize}
         \end{column}
-        
+
         \begin{column}{0.45\textwidth}
             \begin{block}{Frecuencia y Tasa de Decaimiento}
                 Para una distribución maxwelliana y $k \lambda_D \ll 1$:
                 \begin{align*}
-                    \omega_r^2 &\approx \omega_{pe}^2 (1 + 3 k^2 \lambda_D^2) \\
-                    \gamma &\approx -\sqrt{\frac{\pi}{8}} \frac{\omega_{pe}}{(k \lambda_D)^3} \exp \left( -\frac{1}{2 k^2 \lambda_D^2} - \frac{3}{2} \right)
+                    \omega_r^2 & \approx \omega_{pe}^2 (1 + 3 k^2 \lambda_D^2)                                                                                    \\
+                    \gamma     & \approx -\sqrt{\frac{\pi}{8}} \frac{\omega_{pe}}{(k \lambda_D)^3} \exp \left( -\frac{1}{2 k^2 \lambda_D^2} - \frac{3}{2} \right)
                 \end{align*}
             \end{block}
         \end{column}
     \end{columns}
+\end{frame}
+
+% 9b. LINEALIZACIÓN DEL SISTEMA VLASOV-POISSON
+\begin{frame}{5. Linealización de Vlasov-Poisson}
+    Descomponiendo la distribución y el campo en fondo estático y perturbaciones de primer orden:
+    \begin{equation*}
+        f_s(x,v,t) = f_{0s}(v) + f_{1s}(x,v,t), \quad E(x,t) = E_1(x,t)
+    \end{equation*}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \textbf{Linealizando la ec. de Vlasov 1D:}
+            \begin{equation*}
+                \frac{\partial f_{1s}}{\partial t} + v \frac{\partial f_{1s}}{\partial x} + \frac{q_s}{m_s} E_1 \frac{\partial f_{0s}}{\partial v} = 0
+            \end{equation*}
+            Asumiendo perturbaciones armónicas $\propto e^{i(kx - \omega t)}$ con frecuencia compleja $\omega = \omega_r + i\gamma$:
+            \begin{equation*}
+                f_{1s}(v) = -i \frac{q_s}{m_s} E_1 \frac{\partial f_{0s} / \partial v}{\omega - kv}
+            \end{equation*}
+        \end{column}
+
+        \begin{column}{0.45\textwidth}
+            \begin{block}{Acoplamiento con Poisson}
+                La divergencia de la ec. de Poisson:
+                \begin{equation*}
+                    i k E_1 = \frac{1}{\epsilon_0} \sum_s q_s \int f_{1s} dv
+                \end{equation*}
+                Sustituyendo $f_{1s}$ obtenemos la relación dieléctrica $\epsilon(k, \omega) = 0$.
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% 9c. EL CONTORNO DE LANDAU Y SOKHOTSKI-PLEMELJ
+\begin{frame}{5. El Contorno de Landau y Sokhotski-Plemelj}
+    La integral presenta una singularidad matemática en la velocidad de resonancia $v = \omega/k$:
+    \begin{equation*}
+        \int_{-\infty}^{\infty} \frac{\partial f_0 / \partial v}{v - \omega/k} \, dv
+    \end{equation*}
+
+    \textbf{El Teorema de Sokhotski-Plemelj:}
+    Para evaluar la integral cerca de la resonancia (deformando el contorno en el plano complejo):
+    \begin{equation*}
+        \lim_{\gamma \to 0^+} \frac{1}{v - (\omega_r/k + i\gamma/k)} = \mathcal{P}\left( \frac{1}{v - \omega_r/k} \right) + i\pi \delta\left( v - \frac{\omega_r}{k} \right)
+    \end{equation*}
+    donde $\mathcal{P}$ denota el valor principal de Cauchy y la delta representa la contribución del residuo del polo.
+
+    \begin{block}{Interpretación Física}
+        La \textbf{parte real} (valor principal) define la dispersión de la onda, mientras que la \textbf{parte imaginaria} (residuo de la delta) define el intercambio de energía resonante, dando lugar a la tasa de amortiguamiento $\gamma < 0$.
+    \end{block}
 \end{frame}
 
 % 10. INESTABILIDAD DE DOBLE HAZ: CONCEPTO
@@ -291,19 +493,80 @@
                 \item Ocurre cuando dos haces de electrones penetran el plasma con velocidades opuestas $\pm v_d$.
                 \item En el espacio de velocidades, la función de distribución tiene un mínimo en $v=0$ y dos crestas (``jorobas de camello'').
                 \item En la región de resonancia, hay más partículas rápidas que lentas:
-                \begin{equation*}
-                    \left. \frac{\partial f_0}{\partial v} \right|_{v = v_{ph}} > 0
-                \end{equation*}
+                      \begin{equation*}
+                          \left. \frac{\partial f_0}{\partial v} \right|_{v = v_{ph}} > 0
+                      \end{equation*}
                 \item ¡La perturbación de la onda se amplifica de forma inestable ($\gamma > 0$)!
             \end{itemize}
         \end{column}
-        
+
         \begin{column}{0.45\textwidth}
             \begin{block}{Simulación PIC (Particle-In-Cell)}
                 Utilizamos un resolvedor PIC electrostático 1D para simular $10^5$ electrones y trazar la evolución del espacio de fases $(x, v)$ y la energía del campo eléctrico $U_E(t)$.
             \end{block}
         \end{column}
     \end{columns}
+\end{frame}
+
+% 10b. INESTABILIDAD BUMP-ON-TAIL
+\begin{frame}{6. Inestabilidad Haz-Plasma (Bump-on-Tail)}
+    Otra inestabilidad cinética clave impulsada por haces de partículas:
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \textbf{Configuración Física:}
+            \begin{itemize}
+                \item Consiste en una población de fondo maxwelliana densa y fría, más un haz de electrones tenue y rápido ($n_b \ll n_0$, $v_b \gg v_{th}$).
+                \item En el espacio de velocidades, el haz aparece como una pequeña ``joroba'' en la cola de la distribución.
+                \item En la región donde la pendiente de la joroba es positiva ($\partial f_0 / \partial v > 0$), se genera inestabilidad de ondas de plasma.
+            \end{itemize}
+        \end{column}
+
+        \begin{column}{0.45\textwidth}
+            \begin{block}{Comparación}
+                A diferencia de la inestabilidad de doble haz (donde el plasma entero se separa y es globalmente inestable), la inestabilidad bump-on-tail es resonante y afecta solo a una fracción de las partículas en la cola.
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% 10c. EL CICLO DEL ALGORITMO PIC
+\begin{frame}{6. El Algoritmo Particle-in-Cell (PIC)}
+    El método PIC resuelve el sistema acoplado no lineal de Vlasov-Poisson mediante macropartículas y una malla espacial:
+    \begin{center}
+        \begin{equation*}
+            \begin{array}{ccccc}
+                \text{Partículas: } (\mathbf{x}_p, \mathbf{v}_p) & \xrightarrow{\quad\text{1. Depósito de Carga (CIC)}\quad} & \text{Malla: } \rho_j \\
+                \uparrow & & \downarrow \\
+                \text{\quad 4. Empuje de Partículas (Leapfrog) \quad} & \xleftarrow{\quad\text{3. Interpolación de Campo (CIC)}\quad} & \text{Malla: } E_j \xleftarrow{\text{2. Ecuación de Poisson}}
+            \end{array}
+        \end{equation*}
+    \end{center}
+    \begin{itemize}
+        \item \textbf{CIC (Cloud-in-Cell):} Interpolación lineal de primer orden para evitar ruido numérico y singularidades puntuales.
+        \item \textbf{Leapfrog Integrator:} Esquema de segundo orden temporal simpléctico que conserva la energía del sistema a largo plazo.
+    \end{itemize}
+\end{frame}
+
+% 10d. ESTABILIDAD Y RESTRICCIONES NUMÉRICAS EN PIC
+\begin{frame}{6. Parámetros de Estabilidad y Restricciones Numéricas}
+    Para que una simulación PIC sea físicamente representativa y numéricamente estable, debe cumplir:
+    \begin{itemize}
+        \item \textbf{Condición de Courant-Friedrichs-Lewy (CFL):}
+              \begin{equation*}
+                  v_{max} \Delta t < \Delta x
+              \end{equation*}
+              Las partículas más rápidas no deben saltar más de una celda por paso de tiempo.
+        \item \textbf{Resolución de la Longitud de Debye:}
+              \begin{equation*}
+                  \Delta x \lesssim \lambda_D
+              \end{equation*}
+              Si la malla es más gruesa que la longitud de Debye, ocurre una inestabilidad numérica artificial (calentamiento de rejilla).
+        \item \textbf{Resolución de Frecuencia de Plasma:}
+              \begin{equation*}
+                  \omega_{pe} \Delta t < 2 \quad (\text{típicamente } \sim 0.1)
+              \end{equation*}
+              Para resolver correctamente las oscilaciones colectivas de carga.
+    \end{itemize}
 \end{frame}
 
 % 11. RESULTADOS DE LA SIMULACIÓN: ESTADO INICIAL Y LINEAL
@@ -314,7 +577,7 @@
             \includegraphics[width=\textwidth]{figuras/0_estado_inicial.png}
             \par\vspace{0.1cm}{\centering\small \textbf{t = 0.0}: Dos corrientes de partículas paralelas con pequeña perturbación sinusoidal espacial.\par}
         \end{column}
-        
+
         \begin{column}{0.48\textwidth}
             \centering
             \includegraphics[width=\textwidth]{figuras/1_fase_lineal.png}
@@ -331,13 +594,32 @@
             \includegraphics[width=\textwidth]{figuras/2_saturacion.png}
             \par\vspace{0.1cm}{\centering\small \textbf{t = 14.0}: Saturación no lineal. Los electrones son atrapados por el campo y forman vórtices en el espacio de fases.\par}
         \end{column}
-        
+
         \begin{column}{0.48\textwidth}
             \centering
             \includegraphics[width=\textwidth]{figuras/3_phase_mixing.png}
             \par\vspace{0.1cm}{\centering\small \textbf{t = 25.0}: Mezcla en fase (Phase-mixing). Los vórtices se dispersan finamente hasta estabilizarse macroscópicamente.\par}
         \end{column}
     \end{columns}
+\end{frame}
+
+% 12b. ANIMACIÓN EN VIVO DE LA SIMULACIÓN
+\begin{frame}{6. Resultados de Simulación: Animación en Tiempo Real}
+    \begin{center}
+        \textcolor{teal}{\textbf{\Large Evolución Temporal del Espacio de Fases (x-v)}}
+        \par\vspace{0.4cm}
+        \includegraphics[width=0.75\textwidth]{figuras/2_saturacion.png}
+        \par\vspace{0.5cm}
+        
+        \href{run:simulacion/resultados/inestabilidad_doble_haz.gif}{%
+            \beamerbutton{\Large\bf\strut \quad $\blacktriangleright$ Reproducir Animación de la Simulación (GIF) \quad}%
+        }
+        
+        \par\vspace{0.4cm}
+        \begin{block}{Instrucciones de Reproducción}
+            Al hacer clic en el botón, el visor de PDF ejecutará el archivo GIF externo en el reproductor de imágenes o navegador web por defecto del sistema.
+        \end{block}
+    \end{center}
 \end{frame}
 
 % 13. EVOLUCIÓN DIAGNÓSTICA DE LA ENERGÍA
@@ -347,7 +629,7 @@
             \centering
             \includegraphics[width=0.95\textwidth]{figuras/4_evolucion_energia.png}
         \end{column}
-        
+
         \begin{column}{0.45\textwidth}
             \begin{block}{Análisis del Gráfico}
                 \begin{itemize}
@@ -377,12 +659,12 @@
         P. A. Davidson.
         \newblock {\em Introduction to Magnetohydrodynamics}.
         \newblock Cambridge University Press, 2nd edition, 2017.
-        
+
         \bibitem{chen}
         Francis F. Chen.
         \newblock {\em Introduction to Plasma Physics and Controlled Fusion}.
         \newblock Springer, 3rd edition, 2016.
-        
+
         \bibitem{bittencourt}
         J. A. Bittencourt.
         \newblock {\em Fundamentals of Plasma Physics}.

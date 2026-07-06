@@ -1,0 +1,538 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\geometry{margin=1in}
+
+% Estilo personalizado para las fichas de diapositivas
+\newcommand{\visualizacion}[1]{
+    \vspace{0.3cm}
+    \noindent\textbf{Visualización en Pantalla:} \\
+    \textit{#1}
+    \vspace{0.2cm}
+}
+\newcommand{\consejo}[1]{
+    \vspace{0.2cm}
+    \noindent\textbf{\color{red}[Consejo para el Orador]:} #1
+    \vspace{0.3cm}
+}
+\newenvironment{slideguide}[1]{
+    \subsection{#1}
+    \noindent\makebox[\linewidth]{\rule{\linewidth}{0.5pt}}
+    \vspace{0.1cm}
+}{
+    \vspace{0.2cm}
+}
+
+\title{\textbf{Guía Completa del Orador: Descripción Cinética de los Plasmas}\\
+\large Guión Académico Expandido para una Exposición de 40 a 45 Minutos}
+\author{\textbf{Robinzon Rogel}}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Esta guía de exposición proporciona un soporte exhaustivo y riguroso para la defensa de la presentación de Beamer sobre la \textbf{Descripción Cinética de los Plasmas}. Ha sido reestructurada y ampliada metodológicamente para cubrir una duración académica estándar de \textbf{40 a 45 minutos}. Incluye guiones palabra por palabra para las 28 diapositivas de la presentación, análisis físicos y algebraicos detallados, guías conceptuales para la simulación numérica Particle-In-Cell (PIC) y una sección final dedicada a las preguntas típicas del jurado y sus respectivas respuestas físicas.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Introducción al Orador: Estrategia para 45 Minutos}
+Una exposición de 40 a 45 minutos no debe ser simplemente una lectura más lenta de las diapositivas. Requiere una profundización en el formalismo matemático básico, una discusión rigurosa de las hipótesis físicas y una explicación pormenorizada de la física de la simulación. 
+
+La presentación está dividida en 6 secciones principales organizadas lógicamente:
+\begin{enumerate}
+    \item \textbf{Introducción y Contexto Histórico (10 minutos):} Explicación de las limitaciones de fluidos, los pioneros cinéticos y las escalas físicas fundamentales ($\lambda_D$, $\omega_{pe}$, $N_D$).
+    \item \textbf{Estructura del Espacio de Fases y Ecuaciones Cinéticas (10 minutos):} Derivación desde el sistema discreto exacto (Klimontovich) hasta el continuo promediado (Vlasov y Boltzmann) y el papel de los colisionadores.
+    \item \textbf{El Puente a los Fluidos: Derivación de Momentos (10 minutos):} Demostración matemática paso a paso de los momentos de orden 0 (continuidad), 1 (momento lineal) y 2 (energía). Discusión profunda del problema del cierre.
+    \item \textbf{Teoría del Amortiguamiento de Landau (5 minutos):} Explicación conceptual (analogía del surfista) y formalismo matemático (polo de resonancia, contorno de Landau y teorema de Sokhotski-Plemelj).
+    \item \textbf{Instabilidades Cinéticas y Simulación PIC (7 minutos):} La física de las inestabilidades (Doble Haz y Bump-on-Tail), el funcionamiento del algoritmo PIC y las condiciones de estabilidad numérica.
+    \item \textbf{Conclusiones y Referencias (3 minutos):} Recapitulación de ideas clave y ronda de preguntas.
+\end{enumerate}
+
+\consejo{Para administrar el tiempo de forma efectiva, mantén una pizarra limpia cerca. Si el jurado muestra interés en las derivaciones de los momentos o en el contorno de Landau, aprovecha para escribir los pasos algebraicos intermedios en la pizarra. Esto consume tiempo de forma útil y proyecta un dominio técnico excepcional.}
+
+\newpage
+
+\section{Guión Detallado Diapositiva por Diapositiva}
+
+\begin{slideguide}{Diapositiva 1: Portada}
+\visualizacion{Diapositiva de bienvenida en tonos oscuros (\texttt{darkbg}). Muestra el título principal: ``Descripción Cinética de los Plasmas'', el subtítulo ``El nexo fundamental entre partículas y fluidos'', el nombre del expositor (Robinzon Rogel), filiación institucional y la fecha.}
+
+\paragraph{Discurso Sugerido:}
+``Muy buenos días, estimados miembros del tribunal y colegas presentes. Mi nombre es Robinzon Rogel, estudiante de la Facultad de Ciencias de la Escuela Politécnica Nacional. Hoy tengo el agrado de presentarles mi trabajo titulado: \textit{Descripción Cinética de los Plasmas: el nexo fundamental entre partículas individuales y modelos de fluidos}.
+
+En el estudio clásico de los plasmas, el enfoque más común es la Magnetohidrodinámica (MHD), que trata al plasma como un fluido conductor único. Sin embargo, este enfoque simplificado omite una vasta gama de fenómenos microscópicos cruciales que ocurren cuando el plasma está muy caliente y diluido. El propósito de esta exposición es desglosar la descripción cinética de los plasmas, un marco estadístico que no presupone el equilibrio local y nos permite modelar la interacción colectiva en el espacio de fases. Veremos cómo se construye este formalismo, cómo emergen a partir de él las ecuaciones de fluidos tradicionales y analizaremos una simulación computacional de la inestabilidad de doble haz mediante el método Particle-In-Cell.''
+
+\consejo{Inicia con un tono firme y pausado. Haz contacto visual con cada miembro del jurado para establecer confianza desde el primer minuto.}
+\end{slideguide}
+
+
+\begin{slideguide}{Diapositiva 2: Introducción: ¿Por qué ir más allá de los fluidos?}
+\visualizacion{Diapositiva estructurada en dos columnas. La columna izquierda describe el Modelo de Fluidos (MHD) y el Límite ``Collisionless''. La columna derecha contiene un bloque titulado ``Deficiencia de Fluidos'' detallando resonancias, haces no maxwellianos y efectos disipativos sin colisión.}
+
+\paragraph{Discurso Sugerido:}
+``Para motivar esta presentación, debemos responder una pregunta fundamental: ¿Por qué y cuándo es insuficiente la descripción de fluidos? Los modelos macroscópicos como la MHD o los modelos multifluido describen al plasma mediante variables promediadas espacialmente: densidad, velocidad de flujo y presión. La validez de estas ecuaciones descansa sobre una hipótesis crucial: el \textit{equilibrio termodinámico local}. Esto significa que debe existir un mecanismo físico, típicamente colisiones binarias frecuentes, que mantenga la función de distribución de velocidades relajada a una Maxwelliana.
+
+Sin embargo, en el espacio exterior, en la magnetosfera o en reactores de fusión nuclear, los plasmas son extraordinariamente calientes y diluidos. En estas condiciones, las colisiones directas entre partículas son extremadamente raras. Hablamos de un \textit{plasma colisionless} o sin colisiones. En este régimen, las partículas cargadas interactúan no por choques directos, sino sintiendo el campo electromagnético promedio y colectivo generado por todas las demás cargas. En este límite, la hipótesis de equilibrio local se rompe. Los fluidos no pueden describir resonancias donde ciertas partículas viajan a la misma velocidad que una onda, ni tampoco distribuciones complejas con múltiples corrientes o haces. De ahí surge la necesidad ineludible de adoptar un enfoque cinético.''
+
+\consejo{Enfatiza que la palabra ``collisionless'' no significa que no haya interacción; al contrario, la interacción es global y de largo alcance, mediada por los campos electromagnéticos colectivos.}
+\end{slideguide}
+
+
+\begin{slideguide}{Diapositiva 3: Pioneros de la Física de Plasmas Cinética}
+\visualizacion{Diapositiva en dos columnas. A la izquierda se enumeran las contribuciones de Ludwig Boltzmann (Mecánica Estadística), Anatoly Vlasov (Campos Colectivos Coherentes, 1938) y Lev Landau (Resolución Analítica de Resonancias, 1946). A la derecha hay un bloque descriptivo del cambio de paradigma.}
+
+\paragraph{Discurso Sugerido:}
+``Antes de adentrarnos en las ecuaciones, es justo rendir homenaje a los pioneros que desarrollaron este marco teórico. En primer lugar, Ludwig Boltzmann formuló a finales del siglo XIX la ecuación de transporte que lleva su nombre para gases neutros, introduciendo el famoso término de colisión de corto alcance.
+
+Posteriormente, en 1938, el físico soviético Anatoly Vlasov introdujo una modificación crucial: argumentó que en un plasma, debido al largo alcance del potencial de Coulomb, el término de colisiones binarias de Boltzmann es despreciable frente a las fuerzas colectivas auto-consistentes de largo alcance. Vlasov propuso sustituir la fuerza externa por el campo promedio calculado a partir de las propias partículas, creando el sistema Vlasov-Maxwell.
+
+Finalmente, en 1946, Lev Landau resolvió un problema matemático crítico en la ecuación de Vlasov. La transformada de Fourier convencional generaba singularidades matemáticas no físicas. Landau aplicó la transformada de Laplace en el tiempo y demostró de forma analítica que las ondas electrostáticas se amortiguan sin colisiones debido a la interacción resonante. Este avance cerró la disputa sobre la validez de la ecuación de Vlasov y abrió el camino a la física de plasmas moderna.''
+
+\consejo{Esta diapositiva histórica ayuda a estructurar la narrativa y proporciona una pausa conceptual antes de entrar en las matemáticas rigurosas.}
+\end{slideguide}
+
+
+\begin{slideguide}{Diapositiva 4: Parámetros Cinéticos Fundamentales}
+\visualizacion{Muestra las fórmulas y definiciones de tres parámetros clave: la longitud de Debye ($\lambda_D$), la frecuencia de plasma ($\omega_{pe}$) y el parámetro de plasma ($N_D = n_e \lambda_D^3$).}
+
+\paragraph{Discurso Sugerido:}
+``La aplicabilidad de la teoría cinética y el límite sin colisiones están estrictamente determinados por tres parámetros físicos fundamentales que definen el comportamiento de un plasma. 
+
+El primero es la \textit{Longitud de Debye ($\lambda_D$)}. Físicamente, representa la distancia sobre la cual un exceso de carga eléctrica es blindado por las partículas circundantes. Si el sistema es mucho más grande que $\lambda_D$, se comporta como un plasma quasi-neutro; si es menor, dominan los efectos electrostáticos individuales.
+
+El segundo es la \textit{Frecuencia de Plasma ($\omega_{pe}$)}, que es la tasa natural de oscilación de los electrones cuando son perturbados de su posición de equilibrio frente a un fondo iónico inmóvil. Nos da la escala de tiempo característica del plasma.
+
+El tercero, y el más relevante para justificar el límite sin colisiones, es el \textit{Parámetro de Plasma ($N_D$)}, que mide el número de partículas contenidas dentro de una esfera con radio igual a la longitud de Debye. Cuando $N_D \gg 1$, las fluctuaciones individuales y los choques binarios de corto alcance son estadísticamente irrelevantes en comparación con las interacciones colectivas de largo alcance. Es en este régimen de $N_D \gg 1$ donde la ecuación de Vlasov es físicamente exacta y necesaria.''
+
+\consejo{Explica la física de la esfera de Debye: si hay muchas partículas en ella ($N_D \gg 1$), el campo eléctrico sentido por una carga es un promedio suave de muchas fuentes lejanas, lo que elimina el ruido de colisiones binarias individuales.}
+\end{slideguide}
+
+
+\begin{slideguide}{Diapositiva 5: El Espacio de Fases y la Función de Distribución}
+\visualizacion{Estructura en dos columnas. A la izquierda se detalla la definición matemática del espacio de fases de 6 dimensiones y la integral para obtener la densidad $n(\mathbf{x},t)$. A la derecha se listan las propiedades físicas obligatorias de la función de distribución $f_s(\mathbf{x}, \mathbf{v}, t)$.}
+
+\paragraph{Discurso Sugerido:}
+``Para estructurar esta teoría estadística, introducimos el concepto de \textit{espacio de fases}. En mecánica clásica clásica, una sola partícula está definida por un punto $(x, y, z, v_x, v_y, v_z)$ de 6 dimensiones. Para un plasma con trillones de partículas, definimos una función de densidad continua en este espacio, denotada como $f_s(\mathbf{x}, \mathbf{v}, t)$, para cada especie $s$ (electrones, iones).
+
+El diferencial de partículas $dN_s$ en una vecindad espacial $d^3x$ y de velocidad $d^3v$ está dado por $f_s \, d^3x d^3v$. Para recuperar cualquier cantidad macroscópica de interés físico en el espacio real, realizamos integrales (o momentos) sobre el espacio de velocidades. Por ejemplo, la densidad espacial de partículas $n_s(\mathbf{x},t)$ se obtiene integrando la función de distribución sobre todo el espacio tridimensional de velocidades.
+
+Físicamente, la función de distribución debe cumplir propiedades estrictas: no puede tomar valores negativos ($f_s \geq 0$) ya que representa una densidad física de ocupación, y debe decaer a cero de forma asintótica cuando la velocidad tiende a infinito, lo que garantiza que la densidad de energía cinética del plasma permanezca finita.''
+
+\consejo{Si te preguntan por la dimensionalidad, aclara que es un espacio de fases de 6 dimensiones físicas más el tiempo, lo que matemáticamente representa una ecuación en derivadas parciales en 7 variables independientes ($x, y, z, v_x, v_y, v_z, t$).}
+\end{slideguide}
+
+
+\begin{slideguide}{Diapositiva 6: La Ecuación de Klimontovich}
+\visualizacion{Diapositiva a pantalla completa que muestra la definición matemática de la función de distribución micro-exacta discreta $F_s^{micro}$ mediante sumas de deltas de Dirac. Presenta la Ecuación de Klimontovich y el proceso de Promedio de Ensamble para obtener la función suave $f_s = \langle F_s^{micro} \rangle$.}
+
+\paragraph{Discurso Sugerido:}
+``A menudo surge la duda: ¿de dónde proviene matemáticamente la función de distribución continua si la materia está compuesta por partículas discretas? El punto de partida riguroso es la \textit{función de distribución de Klimontovich}, $F_s^{micro}$. Esta función representa la densidad exacta en el espacio de fases para $N$ partículas puntuales, expresada mediante una suma de deltas de Dirac tridimensionales en posición y velocidad.
+
+La evolución exacta de esta distribución micro-exacta viene gobernada por la ecuación de Klimontovich. Como vemos en la diapositiva, formalmente tiene la misma estructura que Vlasov, pero con una diferencia crítica: los campos eléctricos y magnéticos en ella son microscópicos y altamente fluctuantes debido a la naturaleza discreta de las cargas puntuales.
+
+Como resolver esta ecuación exacta para $10^{20}$ partículas es imposible, aplicamos un \textit{promedio de ensamble estadístico de Gibbs}, denotado por los brackets angulares. Al promediar la distribución microscópica, las fluctuaciones a pequeña escala se suavizan, dando lugar a la función de distribución continua y derivable $f_s(\mathbf{x}, \mathbf{v}, t)$ que utilizamos en la física cinética convencional.''
+
+\consejo{Este paso matemático es de un altísimo nivel académico. Al explicarlo, dejas en claro que la teoría cinética no es fenomenológica, sino deducible a partir de los principios de la mecánica clásica clásica discreta.}
+\end{slideguide}
+
+
+\begin{slideguide}{Diapositiva 7: Operadores de Colisión Alternativos}
+\visualizacion{Muestra el origen físico del término colisional como correlación de fluctuaciones. Presenta las fórmulas del operador de Fokker-Planck (difusión y arrastre) y del modelo de relajación rápida BGK / Krook.}
+
+\paragraph{Discurso Sugerido:}
+``Al promediar estadísticamente la ecuación de Klimontovich, separamos las variables en valores promedio y fluctuaciones: $F^{micro} = f + \delta F$ y $\mathbf{E}^{m} = \mathbf{E} + \delta \mathbf{E}$. Debido al término no lineal de Lorentz, al tomar el promedio surge un término residual del lado derecho: la correlación entre las fluctuaciones de carga y de campo. Este término residual es, por definición, el \textit{término de colisión} de la ecuación cinética.
+
+Si este término es pequeño pero no despreciable, debemos modelarlo mediante operadores específicos. Uno de los más importantes es el \textit{Operador de Fokker-Planck}. Este operador modela los choques Coulombianos acumulativos de ángulo pequeño como un proceso estocástico de difusión y fricción en el espacio de velocidades. El primer término a la derecha representa el arrastre o fricción en velocidad ($A_i$), y el segundo representa la difusión térmica ($D_{ij}$).
+
+Si buscamos un modelo mucho más simple para simulaciones o análisis rápidos, recurrimos al \textit{Modelo BGK o Krook}. Este modelo aproxima el colisionador asumiendo que cualquier desviación de la función de distribución respecto a una Maxwelliana local se relaja linealmente hacia el equilibrio en un tiempo característico $\tau$.''
+
+\consejo{Asegúrate de explicar que el colisionador de Fokker-Planck es análogo a la ecuación de difusión en velocidad, lo que físicamente significa que las partículas experimentan un 'paseo aleatorio' en su vector de velocidad debido a múltiples colisiones débiles.}
+\end{slideguide}
+
+
+\begin{slideguide}{Diapositiva 8: Ecuaciones Cinéticas: Boltzmann y Vlasov}
+\visualizacion{Presenta la ecuación de Boltzmann en un bloque destacado. Abajo explica el límite sin colisiones ($\nu_{col} \to 0$) y enuncia la ecuación de Vlasov. Introduce el teorema de Liouville ($d f_s / dt = 0$) como la conservación de la densidad en el espacio de fases.}
+
+\paragraph{Discurso Sugerido:}
+``Cuando las colisiones binarias de corto alcance son importantes, la ecuación de evolución se conoce como la \textit{ecuación de Boltzmann}. Sin embargo, si volvemos a nuestro régimen físico de plasma caliente y diluido donde $N_D \gg 1$, la frecuencia de colisiones binarias $\nu_{col}$ es insignificante frente a las escalas temporales de interés. En este límite, hacemos el lado derecho igual a cero y obtenemos la célebre \textit{ecuación de Vlasov}, formulada en 1938.
+
+Esta ecuación describe la evolución de la función de distribución bajo campos electromagnéticos promediados y colectivos. Físicamente, la ecuación de Vlasov expresa el \textit{Teorema de Liouville} para un sistema continuo. Si nos movemos junto con una partícula a lo largo de su trayectoria en el espacio de fases (las curvas características del sistema), la densidad local de partículas a nuestro alrededor se mantiene estrictamente constante en el tiempo. Matemáticamente, esto se escribe como la derivada total o sustancial igual a cero: $df_s/dt = 0$. El fluido en el espacio de fases se comporta como un fluido incompresible.''
+
+\consejo{Haz una pausa al enunciar la derivada total igual a cero. Es la propiedad matemática fundamental de Vlasov y la clave detrás del método numérico PIC, que sigue trayectorias físicas precisamente porque son las características de esta ecuación.}
+\end{slideguide}
+
+
+\begin{slideguide}{Diapositiva 9: Ecuaciones Cinéticas: Auto-consistencia Vlasov-Maxwell}
+\visualizacion{Estructura en dos columnas. A la izquierda se muestran las ecuaciones de Poisson y Maxwell alimentadas por las integrales de momento de carga y corriente. A la derecha se muestra el diagrama cíclico del lazo cerrado de acoplamiento no lineal de Vlasov-Maxwell.}
+
+\paragraph{Discurso Sugerido:}
+``Como mencioné al hablar de Vlasov, el aspecto físico más relevante de este modelo es su carácter \textit{auto-consistente}. Las partículas del plasma generan densidades de carga macroscópica $\rho_e$ y corrientes $\mathbf{J}$ al integrar la función de distribución en el espacio de velocidades.
+
+Estas fuentes macroscópicas alimentan las ecuaciones de Maxwell. A partir de ellas, calculamos los campos eléctricos $\mathbf{E}$ y magnéticos $\mathbf{B}$ colectivos del plasma. A su vez, estos campos electromagnéticos entran de regreso en la ecuación de Vlasov mediante la fuerza de Lorentz, alterando la evolución de la función de distribución $f_s$.
+
+Este bucle de retroalimentación cerrado es intrínsecamente no lineal e integro-diferencial. Esta no-linealidad es la responsable directa de que los plasmas posean un comportamiento dinámico tan complejo, manifestando inestabilidades auto-amplificadas y ondas no lineales que son imposibles de reproducir en un gas neutro.''
+
+\consejo{Señala el diagrama de lazo cerrado a la derecha. Explica que la mayoría de los códigos de simulación reproducen exactamente este ciclo en cada paso de tiempo.}
+\end{slideguide}
+
+
+\begin{slideguide}{Diapositiva 10: De la Teoría Cinética a los Fluidos (Momentos)}
+\visualizacion{Muestra la conexión matemática entre la cinética y los fluidos mediante la integración en velocidad. Se presentan las ecuaciones resultantes del momento de orden 0 (continuidad) y del momento de orden 1 (momento lineal con el tensor de presiones $\mathbf{P}_s$).}
+
+\paragraph{Discurso Sugerido:}
+``Habiendo establecido el formalismo cinético, es natural preguntarnos: ¿cómo se conecta esta descripción profunda con los modelos más simples de fluidos que todos conocemos? La respuesta matemática reside en los \textit{momentos en velocidad} de la ecuación de Vlasov.
+
+Para pasar del espacio de fases (de 6 dimensiones) al espacio físico (de 3 dimensiones), multiplicamos la ecuación de Vlasov por potencias de la velocidad: $v^0$, $v^1$, $v^2$, etc., e integramos la ecuación resultante sobre todo el espacio de velocidades.
+
+Al tomar el momento de orden 0 (multiplicando por $1$ e integrando), recuperamos de forma idéntica la \textit{ecuación de continuidad} de fluidos, que describe la conservación de la masa. Al tomar el momento de orden 1 (multiplicando por $m_s \mathbf{v}$ e integrando), obtenemos la \textit{ecuación de transporte de momento lineal}, equivalente a la ecuación de Navier-Stokes. En ella, surge de manera natural el tensor de presiones $\mathbf{P}_s$, el cual representa físicamente la dispersión y fluctuación de la velocidad molecular en torno a la velocidad promedio del fluido.''
+
+\consejo{Aclara que la integración en velocidades remueve los detalles finos de la función de distribución, dejando cantidades promediadas. Es una simplificación muy útil, pero que desecha física microscópica.}
+\end{slideguide}
+
+
+\begin{slideguide}{Diapositiva 11: Deducción del Momento 0: Conservación de Masa}
+\visualizacion{Diapositiva detallada en dos columnas. A la izquierda se muestra la integral término a término de la ecuación de Vlasov. A la derecha se explica con detalle por qué el término de fuerza de Lorentz se anula en la integración por partes.}
+
+\paragraph{Discurso Sugerido:}
+``Para convencer al jurado de la rigurosidad de este puente, realizemos la deducción matemática detallada del momento de orden cero. Multiplicamos la ecuación de Vlasov por $1$ e integramos término a término sobre el diferencial de velocidades $d^3v$.
+
+El primer término es la derivada temporal. Dado que la velocidad $\mathbf{v}$ y el tiempo $t$ son variables independientes en el espacio de fases, podemos extraer la derivada temporal fuera de la integral. La integral restante es, por definición, la densidad macroscópica de partículas $n_s(\mathbf{x},t)$.
+
+El segundo término contiene el gradiente espacial $\nabla_x$. Dado que la velocidad $\mathbf{v}$ no depende de la posición espacial $\mathbf{x}$, extraemos el operador divergencia espacial fuera de la integral. La integral de $\mathbf{v} f_s$ resultante define el flujo del fluido $n_s \mathbf{u}_s$.
+
+El tercer término, correspondiente a la fuerza de Lorentz, se anula de forma exacta. Si aplicamos el teorema de la divergencia en el espacio de velocidades, la integral se convierte en un flujo en los límites de velocidad infinita. Como la función de distribución física decae a cero en el infinito, este término se anula. Además, la divergencia en velocidad de la fuerza de Lorentz es cero, puesto que el campo eléctrico no depende de $\mathbf{v}$, y el producto vectorial $\mathbf{v} \times \mathbf{B}$ es perpendicular a la derivada en velocidad. Reuniendo los términos supervivientes, obtenemos la ecuación clásica de continuidad de fluidos.''
+
+\consejo{Esta diapositiva es idónea para demostrar rigor. Explica con claridad la independencia de las variables espaciales y de velocidad en el espacio de fases (un error común en estudiantes es tratarlas como dependientes). }
+\end{slideguide}
+
+
+\begin{slideguide}{Diapositiva 12: Deducción del Momento 1: Conservación de Momento}
+\visualizacion{Muestra los pasos para derivar la ecuación de momentum multiplicando la ecuación de Vlasov por $m_s \mathbf{v}$ e integrando en $d^3v$. Se define matemáticamente la velocidad peculiar $\mathbf{w}$ y se muestra cómo se separa la velocidad en velocidad media de flujo y fluctuación térmica.}
+
+\paragraph{Discurso Sugerido:}
+``Para el momento de orden uno, multiplicamos la ecuación de Vlasov por el momento lineal de una partícula individual, $m_s \mathbf{v}$, e integramos nuevamente sobre todo el espacio de velocidades.
+
+En el término convectivo, tenemos la integral de $\mathbf{v}\mathbf{v} f_s d^3v$. Para interpretar físicamente este término, descomponemos la velocidad de cada partícula en dos partes: una velocidad promedio del flujo de fluido, $\mathbf{u}_s(\mathbf{x},t)$, y una fluctuación de velocidad aleatoria debida a la temperatura, que llamaremos velocidad peculiar $\mathbf{w} \equiv \mathbf{v} - \mathbf{u}_s$.
+
+Al sustituir esta descomposición e integrar, el término cruzado de fluctuación se anula por definición de promedio, y la integral se divide en dos componentes limpias: el flujo de momento macroscópico $m_s n_s \mathbf{u}_s\mathbf{u}_s$, y el flujo de momento microscópico térmico, el cual define el \textit{Tensor de Presiones} $\mathbf{P}_s$.
+
+El término de fuerza de Lorentz, tras una integración por partes en velocidad, se reduce a la densidad de fuerza macroscópica $n_s q_s (\mathbf{E} + \mathbf{u}_s \times \mathbf{B})$. El resultado final es la ecuación de conservación de cantidad de movimiento del fluido conductor, donde el gradiente del tensor de presiones actúa como la fuerza de desaceleración térmica.''
+
+\consejo{Destaca la importancia del tensor de presiones $\mathbf{P}_s$. Explica que no tiene por qué ser isotrópico (como la presión escalar $p$ de un gas neutro); en un plasma con campo magnético, la presión puede ser muy diferente a lo largo de las líneas de campo comparada con la dirección perpendicular.}
+\end{slideguide}
+
+
+\begin{slideguide}{Diapositiva 13: Momento 2: Conservación de la Energía}
+\visualizacion{Muestra la ecuación de conservación de la energía del fluido deducida del momento de orden dos. Define el flujo de calor $\mathbf{Q}_s$ como el tercer momento en velocidad.}
+
+\paragraph{Discurso Sugerido:}
+``Si avanzamos un paso más, multiplicando la ecuación de Vlasov por la energía cinética individual de las partículas, $\frac{1}{2} m_s v^2$, e integrando, obtenemos el momento de orden dos: la \textit{ecuación de conservación de la energía} para el fluido.
+
+Como observamos en la ecuación de la diapositiva, la variación temporal de la energía cinética del fluido más su energía térmica interna (relacionada con la presión escalar $p_s$) es igual a la divergencia del flujo de energía. Este flujo de energía contiene la energía cinética macroscópica transportada por el flujo, la entalpía del fluido, el trabajo realizado por las fuerzas viscosas (tensor de presiones) y, crucialmente, un nuevo término: el \textit{flujo de calor del fluido}, $\mathbf{Q}_s$.
+
+El término de la derecha, $n_s q_s \mathbf{E} \cdot \mathbf{u}_s$, representa el calentamiento Joule, es decir, el intercambio de energía neta entre el campo eléctrico colectivo y el flujo del fluido. Sin embargo, observemos con cuidado la definición del flujo de calor $\mathbf{Q}_s$ en el bloque de la derecha. Es una integral que involucra la velocidad peculiar al cubo. Esto representa un momento de orden tres.''
+
+\consejo{Utiliza esta diapositiva para preparar el terreno para la explicación del problema del cierre. Deja en el aire la pregunta: ¿de dónde obtenemos la ecuación para este nuevo flujo de calor?}
+\end{slideguide}
+
+
+\begin{slideguide}{Diapositiva 14: De la Teoría Cinética a los Fluidos: El problema del cierre}
+\visualizacion{Estructura en dos columnas. A la izquierda se resume la jerarquía infinita de momentos. A la derecha se detallan los cierres artificiales típicos empleados en modelos fluidos (Plasma Frío, Cierre Adiabático, Braginskii).}
+
+\paragraph{Discurso Sugerido:}
+``Aquí es donde tropezamos con un obstáculo matemático fundamental conocido como el \textit{problema del cierre} o \textit{closure problem}. Al tomar momentos de la ecuación de Vlasov, descubrimos una jerarquía infinita:
+La ecuación para el momento de orden $N$ siempre contiene y requiere el momento de orden superior $N+1$. La ecuación de densidad requiere la velocidad. La ecuación de velocidad requiere la presión. La ecuación de presión requiere el flujo de calor. Y si intentáramos derivar una ecuación para el flujo de calor, dependería de un momento de orden cuatro.
+
+Para poder utilizar las ecuaciones de fluidos de manera práctica, nos vemos obligados a truncar esta serie infinita en algún punto, introduciendo una suposición o ecuación de estado adicional de forma artificial.
+Los cierres más comunes son:
+La \textit{Aproximación Fría}, donde asumimos que la temperatura es cero, anulando el tensor de presiones.
+El \textit{Cierre Termodinámico}, asumiendo que el plasma es isotérmico o adiabático, lo que relaciona directamente la presión con la densidad.
+O el \textit{Cierre de Braginskii}, para plasmas colisionales, aproximando el flujo de calor como proporcional al gradiente de temperatura.
+La gran ventaja del modelo cinético es que no requiere de estas hipótesis de cierre artificiales; toda la física térmica y no maxwelliana se auto-resuelve directamente dentro de la función de distribución en el espacio de fases.''
+
+\consejo{Esta diapositiva sintetiza el valor de la teoría cinética frente a la MHD clásica. Deja claro que aunque la cinética es matemáticamente más difícil de resolver, es físicamente completa.}
+\end{slideguide}
+
+
+\begin{slideguide}{Diapositiva 15: Fenómeno Cinético: Amortiguamiento de Landau}
+\visualizacion{Presenta conceptualmente el Amortiguamiento de Landau. A la izquierda detalla la analogía física del surfista y la ola para partículas resonantes. A la derecha define el criterio de la pendiente de la función de distribución $\partial f_0 / \partial v < 0$.}
+
+\paragraph{Discurso Sugerido:}
+``Pasemos a estudiar el fenómeno cinético por excelencia: el \textit{Amortiguamiento de Landau}, descubierto por Lev Landau en 1946. Este fenómeno describe cómo una onda electrostática en un plasma colisionless (sin fricción ni colisiones) se amortigua exponencialmente en el tiempo. ¿Cómo puede haber disipación física si no hay colisiones?
+
+La explicación reside en una interacción resonante entre la onda electrostática y un grupo selecto de partículas cargadas que viajan a velocidades muy cercanas a la velocidad de fase de la onda, $v_{ph} = \omega/k$. 
+
+Para entenderlo de forma intuitiva, recurramos a la \textit{analogía del surfista}. Imaginemos una ola en el mar que viaja a una velocidad constante. Si un surfista rema a una velocidad ligeramente menor que la de la ola, la ola lo atrapará en su pozo de potencial y lo acelerará hacia adelante. Al ser acelerado, el surfista gana energía cinética, la cual es extraída directamente de la energía de la ola, amortiguándola. Si por el contrario, el surfista viaja ligeramente más rápido que la ola, este empujará la ola por detrás al deslizarse, perdiendo velocidad y entregándole energía a la ola.
+
+En una distribución maxwelliana térmica típica, hay más partículas lentas que rápidas en la velocidad de fase. Por ende, el balance neto es que más partículas absorben energía de la onda de las que le entregan, lo que amortigua la onda colectiva de forma exponencial.''
+
+\consejo{Dedica tiempo y dinamismo a esta explicación. La analogía del surfista es muy apreciada por los tribunales porque demuestra que entiendes la física conceptual y no solo las fórmulas de integración complejas.}
+\end{slideguide}
+
+
+\begin{slideguide}{Diapositiva 16: Amortiguamiento de Landau: Esquema Matemático}
+\visualizacion{Presenta la ecuación dieléctrica con el polo singular y las fórmulas de la frecuencia real $\omega_r$ y la tasa de amortiguamiento $\gamma < 0$ para una Maxwelliana en el límite de longitud de onda larga ($k\lambda_D \ll 1$).}
+
+\paragraph{Discurso Sugerido:}
+``Si analizamos formalmente el sistema de Vlasov y Poisson linealizado 1D para electrones, la relación dieléctrica resultante $\epsilon(k, \omega) = 0$ contiene una integral sobre velocidades.
+
+Como se observa en la ecuación, la integral posee una singularidad matemática cuando la velocidad de la partícula es exactamente igual a la velocidad de fase de la onda, $v = \omega/k$. El gran aporte de Landau fue demostrar que esta integral no puede evaluarse de forma directa sobre el eje real de velocidades. Se debe realizar una prolongación analítica en el plano complejo de velocidades, integrando a lo largo de un contorno que pase por debajo del polo de resonancia.
+
+Evaluando esta integral para perturbaciones de longitud de onda larga ($k \lambda_D \ll 1$), deducimos la frecuencia de oscilación real $\omega_r$ y la tasa de amortiguamiento $\gamma$. Vemos que la frecuencia real recupera la oscilación de plasma con la corrección térmica de Bohm-Gross. Crucialmente, la tasa de amortiguamiento $\gamma$ es proporcional a la derivada de la función de distribución en la velocidad de fase. Para una Maxwelliana estándar, esta derivada es negativa, lo cual demuestra matemáticamente que la onda decae de forma exponencial en el tiempo.''
+
+\consejo{Asegúrate de señalar el signo negativo en la fórmula de $\gamma$. Ese signo es la representación matemática directa de la absorción neta de energía por parte del plasma.}
+\end{slideguide}
+
+
+\begin{slideguide}{Diapositiva 17: Linealización de Vlasov-Poisson}
+\visualizacion{Presenta el sistema linealizado en perturbaciones de primer orden. Muestra la ecuación de Vlasov perturbada, la solución para $f_{1s}(v)$ y el acoplamiento con la ecuación de Poisson.}
+
+\paragraph{Discurso Sugerido:}
+``Para entender de dónde surge esta integral singular, revisemos rápidamente el proceso algebraico de linealización del sistema. Consideramos un plasma en estado estacionario homogéneo con función de distribución $f_{0s}(v)$ y sin campos eléctricos netos.
+
+Introducimos una pequeña perturbación de primer orden tanto en la distribución como en el campo eléctrico: $f_s = f_{0s} + f_{1s}$ y $E = E_1$. Sustituyendo estas formas en la ecuación de Vlasov 1D y despreciando los términos no lineales de segundo orden como el producto $E_1 \partial f_{1s}/\partial v$, obtenemos la ecuación linealizada que se muestra a la izquierda.
+
+Asumiendo que las perturbaciones tienen una dependencia armónica de la forma $e^{i(kx - \omega t)}$, la ecuación diferencial para $f_{1s}$ se convierte en una relación algebraica simple. Despejando la perturbación de la distribución $f_{1s}$, obtenemos que es proporcional a la derivada de la distribución de equilibrio $f_{0s}$ dividida por el término de resonancia $\omega - kv$. Al sustituir esta solución dentro de la ecuación de Poisson, que acopla el campo con la densidad integrada, obtenemos finalmente la relación dieléctrica que contiene la integral singular.''
+
+\consejo{Si te preguntan por qué se desprecian los términos de segundo orden, explica que es válido durante la fase inicial de crecimiento o decaimiento cuando la amplitud de la perturbación es sumamente pequeña ($|f_{1s}| \ll f_{0s}$).}
+\end{slideguide}
+
+
+\begin{slideguide}{Diapositiva 18: El Contorno de Landau y Sokhotski-Plemelj}
+\visualizacion{Diapositiva a pantalla completa que detalla el teorema de Sokhotski-Plemelj. Explica el significado físico del Valor Principal de Cauchy (partículas no resonantes) y la delta de Dirac (partículas resonantes).}
+
+\paragraph{Discurso Sugerido:}
+``La resolución de la integral de Vlasov-Poisson requiere evaluar el límite de la función dieléctrica cuando la tasa de amortiguamiento o crecimiento tiende a cero. Para esto, recurrimos al \textit{Teorema de Sokhotski-Plemelj} del análisis complejo.
+
+Este teorema nos dice que el límite de la fracción singular se divide en dos componentes: el \textit{Valor Principal de Cauchy} de la integral, denotado por la letra $\mathcal{P}$, y un término residual puramente imaginario que contiene una delta de Dirac centrada en la velocidad de resonancia $\omega_r/k$.
+
+Esta división matemática tiene una interpretación física bellísima:
+La parte del Valor Principal de Cauchy representa la respuesta colectiva del fondo de partículas no resonantes del plasma, las cuales definen la constante dieléctrica real y las ondas que pueden propagarse.
+La parte de la delta de Dirac representa la contribución exclusiva de las partículas resonantes, aquellas que surfearán con la onda. El residuo de este polo es el responsable de la parte imaginaria de la frecuencia $\gamma$, y por ende, de la transferencia irreversible de energía entre la onda y el plasma.''
+
+\consejo{Esta diapositiva complementa perfectamente la parte matemática y conceptual del amortiguamiento de Landau. Explícala con orgullo científico; es la conexión definitiva entre el análisis complejo y la física de plasmas.}
+\end{slideguide}
+
+
+\begin{slideguide}{Diapositiva 19: Aplicación Práctica: Inestabilidad de Doble Haz}
+\visualizacion{Muestra el origen físico de la inestabilidad de doble haz. Explica las condiciones para que la tasa de crecimiento sea positiva ($\gamma > 0$) y presenta el modelo numérico PIC implementado para el estudio dinámico.}
+
+\paragraph{Discurso Sugerido:}
+``¿Qué sucede si modificamos la función de distribución del plasma de modo que en lugar de decaer térmicamente, tengamos más partículas rápidas que lentas en la región de resonancia? En ese caso, la derivada $\partial f_0 / \partial v$ en la velocidad de fase de la onda será positiva.
+
+El balance de energía neta se invierte: las partículas rápidas entregan más energía a la onda de la que las partículas lentas absorben. Como resultado, la tasa de amortiguamiento $\gamma$ se vuelve positiva, y cualquier perturbación de onda electrostática crecerá de forma exponencial en el tiempo. El plasma entra en un estado de \textit{inestabilidad micro-cinética}.
+
+El ejemplo clásico es la \textit{Inestabilidad de Doble Haz} (Two-Stream Instability). Ocurre cuando dos corrientes opuestas de electrones con velocidades de deriva $\pm v_d$ penetran un fondo neutro de iones. La distribución inicial resultante tiene una forma de `joroba de camello'. Para estudiar la dinámica no lineal de esta inestabilidad (que no se puede resolver analíticamente), desarrollamos un código de simulación numérica en Python basado en el método Particle-In-Cell.''
+
+\consejo{Esta diapositiva sirve para conectar la teoría abstracta de Landau con la simulación práctica de inestabilidades. Presenta la simulación como la herramienta indispensable para explorar la física no lineal.}
+\end{slideguide}
+
+
+\begin{slideguide}{Diapositiva 20: Inestabilidad Haz-Plasma (Bump-on-Tail)}
+\visualizacion{Diapositiva en dos columnas. La izquierda explica la inestabilidad bump-on-tail con un haz tenue rápido sobre una Maxwelliana densa de fondo. La derecha presenta un bloque de comparación estructural con la inestabilidad de doble haz.}
+
+\paragraph{Discurso Sugerido:}
+``Otra inestabilidad cinética de gran relevancia en astrofísica y reactores de fusión es la \textit{Inestabilidad Haz-Plasma} o \textit{Bump-on-Tail}. 
+
+A diferencia de la inestabilidad de doble haz, donde tenemos dos corrientes de igual densidad, en la inestabilidad Bump-on-Tail tenemos una población de fondo maxwelliana muy densa y fría, y un haz de electrones muy tenue pero extremadamente rápido que se propaga a través de ella. En el espacio de velocidades, el haz aparece como una pequeña `joroba' en la cola de la distribución principal.
+
+En la región de velocidad de fase donde la pendiente de esta joroba es positiva, se excitan ondas de Langmuir de forma inestable. La diferencia clave es que la inestabilidad de doble haz es una inestabilidad reactiva de tipo hidrodinámica (afecta a toda la población del plasma de forma macroscópica), mientras que la inestabilidad bump-on-tail es puramente cinética y resonante, interactuando únicamente con una pequeña fracción de partículas rápidas de la cola.''
+
+\consejo{Usa esta comparación para demostrar que distingues los diferentes regímenes cinéticos. Esto demuestra que no solo conoces el código de tu simulación, sino el contexto teórico amplio de las inestabilidades de plasma.}
+\end{slideguide}
+
+
+\begin{slideguide}{Diapositiva 21: El Algoritmo Particle-in-Cell (PIC)}
+\visualizacion{Muestra un diagrama cíclico de 4 pasos del algoritmo PIC: 1. Depósito de Carga (CIC), 2. Solución de Poisson, 3. Interpolación de Campos y 4. Empuje de Partículas (Leapfrog).}
+
+\paragraph{Discurso Sugerido:}
+``Para comprender la simulación de doble haz que realizamos, revisemos brevemente la física detrás del método \textit{Particle-In-Cell (PIC)}. Este algoritmo resuelve de forma auto-consistente las trayectorias de miles de macropartículas en el espacio libre y acopla sus interacciones resolviendo los campos en una malla espacial fija. El ciclo PIC consta de 4 etapas que se ejecutan secuencialmente en cada paso de tiempo:
+
+Primero, \textit{Depósito de Carga}: las posiciones continuas de las macropartículas se interpolan a los nodos de la malla para calcular la densidad de carga local $\rho_j$ utilizando el método Cloud-in-Cell (CIC), que modela las partículas como nubes suaves para reducir el ruido numérico.
+
+Segundo, \textit{Poisson Solver}: se resuelve la ecuación de Poisson electrostática discretizada en la malla para obtener el campo eléctrico $E_j$ en cada nodo.
+
+Tercero, \textit{Interpolación de Campos}: el campo eléctrico calculado en los nodos de la malla se proyecta de regreso a las posiciones continuas de las macropartículas utilizando la misma interpolación CIC para mantener la conservación del momentum numérico.
+
+Cuarto, \textit{Empuje de Partículas (Push)}: se actualizan las posiciones y velocidades de las macropartículas resolviendo las ecuaciones de Newton-Lorentz mediante el algoritmo Leapfrog (un integrador simpléctico de segundo orden que conserva la energía a largo plazo sin amortiguamiento numérico artificial).''
+
+\consejo{Este diagrama es el corazón metodológico del código de simulación. Explica con calma cada paso. Si el jurado tiene formación numérica, apreciará mucho que menciones que el algoritmo Leapfrog es simpléctico.}
+\end{slideguide}
+
+
+\begin{slideguide}{Diapositiva 22: Parámetros de Estabilidad y Restricciones Numéricas}
+\visualizacion{Presenta tres restricciones numéricas obligatorias en simulaciones PIC: la Condición de Courant (CFL), la resolución de la longitud de Debye ($\Delta x \lesssim \lambda_D$) y la resolución de la frecuencia de plasma ($\omega_{pe} \Delta t < 2$).}
+
+\paragraph{Discurso Sugerido:}
+``Una simulación computacional no es simplemente correr un código; debe ser físicamente válida y numéricamente estable. Para evitar la aparición de inestabilidades artificiales puramente numéricas, configuramos nuestro resolvedor PIC respetando tres restricciones fundamentales.
+
+La primera es la \textit{Condición de Courant-Friedrichs-Lewy (CFL)}. Exige que el paso de tiempo $\Delta t$ sea lo suficientemente pequeño para que la partícula más veloz no pueda cruzar más de una celda de la malla $\Delta x$ en un solo paso temporal.
+
+La segunda es la \textit{Resolución de la Longitud de Debye}. El tamaño de celda espacial de la malla $\Delta x$ debe ser menor o a lo sumo del orden de la longitud de Debye física del plasma ($\Delta x \lesssim \lambda_D$). Si la malla es más gruesa, las fuerzas de blindaje microscópicas no se resuelven y ocurre el fenómeno de \textit{calentamiento numérico de rejilla}, donde el código calienta artificialmente las partículas debido al ruido espacial.
+
+La tercera es la \textit{Resolución de la Frecuencia de Plasma}. El paso de tiempo $\Delta t$ debe ser menor que el período de oscilación de plasma ($\omega_{pe} \Delta t < 2$, típicamente $\sim 0.1$). Si no se cumple, el resolvedor temporal de Leapfrog se vuelve inestable y la energía numérica diverge exponencialmente.''
+
+\consejo{Enfatiza que cumplir con estas restricciones es lo que garantiza que los resultados de la simulación sean físicamente reales y no artefactos del código numérico.}
+\end{slideguide}
+
+
+\begin{slideguide}{Diapositiva 23: Resultados de Simulación: Estado Inicial y Lineal}
+\visualizacion{Muestra dos figuras del espacio de fases generadas por la simulación en $t=0.0$ y $t=7.0$.}
+
+\paragraph{Discurso Sugerido:}
+``Procedamos a analizar los resultados numéricos de nuestra simulación PIC para la inestabilidad de doble haz. En esta diapositiva, observamos la fase inicial del plasma.
+
+En el gráfico de la izquierda, correspondiente al tiempo $t=0$, observamos los dos haces de electrones modelados. Se aprecian como dos líneas rectas horizontales paralelas en las velocidades de deriva iniciales de $v \approx \pm 1$. Hemos introducido una perturbación espacial muy sutil en la densidad para sembrar la inestabilidad.
+
+A la derecha vemos la evolución en el tiempo $t=7$, el cual corresponde a la \textit{fase de crecimiento lineal}. El campo eléctrico autoconsistente del plasma ha comenzado a extraer energía cinética de los haces. Esta interacción modula la velocidad de las partículas en el espacio, dando lugar a una clara ondulación de forma sinusoidal en ambas líneas de corriente. En esta fase, la amplitud de la perturbación crece exponencialmente a una tasa constante $\gamma$.''
+
+\consejo{Usa el puntero para señalar el patrón sinusoidal a la derecha. Explica cómo la modulación de velocidad coincide espacialmente con las concentraciones de carga en la malla.}
+\end{slideguide}
+
+
+\begin{slideguide}{Diapositiva 24: Resultados de Simulación: Saturación y Mezcla de Fase}
+\visualizacion{Muestra dos figuras del espacio de fases en $t=14.0$ (vórtices de atrapamiento) y $t=25.0$ (mezcla de fase / phase-mixing).}
+
+\paragraph{Discurso Sugerido:}
+``A medida que avanza el tiempo, la inestabilidad sale del régimen lineal y entra en la dinámica no lineal compleja. 
+
+A la izquierda, en el tiempo $t=14$, observamos la \textit{saturación de la inestabilidad}. El campo eléctrico ha crecido tanto que el potencial electrostático atrapa a los electrones en sus pozos de potencial. Las partículas ya no pueden fluir libremente y son forzadas a orbitar en el espacio de fases, dando origen a estos característicos y simétricos vórtices en forma de ojos. Este atrapamiento detiene físicamente el crecimiento posterior del campo eléctrico.
+
+A la derecha, en $t=25$, vemos la fase de \textit{mezcla en fase} o \textit{phase-mixing}. Dado que las partículas en diferentes regiones de los vórtices orbitan a frecuencias angulares distintas (debido a la no linealidad del potencial), los vórtices comienzan a estirarse, enrollarse y filamentarse. La estructura espacial se vuelve cada vez más fina, distribuyendo la energía y permitiendo que el sistema se relaje sin colisiones reales hacia un estado cuasi-estacionario turbulento.''
+
+\consejo{Destaca que la filamentación en el espacio de fases es la forma en que los plasmas 'collisionless' disipan energía de forma efectiva, un concepto teórico fundamental.}
+\end{slideguide}
+
+
+\begin{slideguide}{Diapositiva 24b: Resultados de Simulación: Animación en Tiempo Real}
+\visualizacion{Muestra una captura estática de los vórtices en el espacio de fases y un botón destacado en el centro para abrir la animación interactiva.}
+
+\paragraph{Discurso Sugerido:}
+``Hasta ahora hemos analizado capturas de pantalla de momentos fijos en la evolución de la inestabilidad de doble haz. Sin embargo, dado que la cinética de plasmas es inherentemente dinámica y no lineal, es muy ilustrativo ver la animación continua de todo el proceso.
+
+Si hacemos clic en el botón de la diapositiva, se abrirá la animación generada directamente por nuestro código PIC. 
+
+Al reproducirse, observen cómo las dos corrientes paralelas iniciales (en color turquesa) comienzan a ondularse exponencialmente. En pocos segundos, al alcanzar la saturación, estas ondas se enrollan sobre sí mismas formando de manera sumamente dinámica los vórtices amarillos de electrones atrapados. Posteriormente, debido a que diferentes partículas orbitan a velocidades angulares desiguales, el color coral nos muestra el proceso de phase-mixing: los vórtices se estiran en filamentos extremadamente delgados que eventualmente llenan el espacio de fases de forma homogénea. Esta es la representación visual de la relajación colectiva sin colisiones.''
+
+\consejo{Si estás exponiendo y cuentas con conexión o el PDF-reader configurado, haz clic en el botón para mostrar la animación en vivo. Si el visualizador no lo permite, ten preparado el archivo GIF abierto en segundo plano en tu computadora para cambiar de ventana rápidamente.}
+\end{slideguide}
+
+
+\begin{slideguide}{Diapositiva 25: Resultados de Simulación: Evolución de la Energía}
+\visualizacion{Muestra el gráfico semilogarítmico de la energía del campo eléctrico $U_E(t)$ a lo largo del tiempo, donde se aprecian las fases lineal, de saturación y decaimiento posterior.}
+
+\paragraph{Discurso Sugerido:}
+``Para validar de forma cuantitativa lo observado en el espacio de fases, analizamos este diagnóstico clave: la evolución temporal de la energía electrostática total acumulada en el campo eléctrico, $U_E(t)$.
+
+En la primera sección del gráfico, desde $t=0$ hasta $t=7$, apreciamos un crecimiento lineal en esta escala semilogarítmica. Esto demuestra que la perturbación crece de forma puramente exponencial, validando la teoría lineal de Vlasov.
+
+Alrededor de $t=14$, la energía alcanza su pico máximo absoluto. Esto coincide de forma exacta con la fase de saturación donde las partículas quedan atrapadas en los vórtices y dejan de ceder energía al campo.
+
+Posteriormente, la energía eléctrica decae y oscila. Esto se debe a que los electrones atrapados en los vórtices rebotan periódicamente en los pozos de potencial, intercambiando energía de ida y vuelta con el campo, mientras la mezcla en fase difunde las estructuras. Esta correlación exacta entre los gráficos espaciales y la curva de energía demuestra la solidez de la simulación numérica.''
+
+\consejo{Explica que las oscilaciones posteriores al pico se conocen como 'oscilaciones de rebote' (bounce oscillations) y su frecuencia está relacionada con la profundidad del pozo de potencial del campo eléctrico saturado.}
+\end{slideguide}
+
+
+\begin{slideguide}{Diapositiva 26: Conclusiones Claras y Sucintas}
+\visualizacion{Lista cuatro conclusiones fundamentales sobre la física cinética, el puente de momentos, el amortiguamiento de Landau y el método PIC.}
+
+\paragraph{Discurso Sugerido:}
+``Para cerrar la exposición, resumamos las conclusiones principales de este estudio:
+
+Primero, los modelos macroscópicos de fluidos (MHD) son insuficientes en plasmas diluidos y calientes, donde la falta de colisiones rompe la hipótesis de equilibrio termodinámico local.
+
+Segundo, la descripción fundamental de estos sistemas colisionless requiere el marco cinético auto-consistente de Vlasov-Maxwell en el espacio de fases de 6 dimensiones.
+
+Tercero, el amortiguamiento de Landau es la prueba física de que la interacción colectiva y resonante entre ondas y partículas cargadas puede generar disipación y transferencia de energía sin necesidad de colisiones mecánicas binarias.
+
+Cuarto, la inestabilidad de doble haz, validada mediante nuestro código de simulación PIC, ilustra el proceso no lineal mediante el cual un plasma inestable canaliza su energía libre hacia campos electrostáticos, limitándose de forma natural mediante el atrapamiento físico de las partículas.
+
+Este trabajo demuestra que el modelado numérico y la teoría cinética van de la mano para descifrar el comportamiento de los plasmas en regímenes no colisionales.''
+
+\consejo{Lee cada punto pausadamente. En este momento final, muestra la mayor seguridad y solemnidad posible.}
+\end{slideguide}
+
+
+\begin{slideguide}{Diapositiva 27: Referencias y Lectura Recomendada}
+\visualizacion{Muestra las referencias bibliográficas principales: Davidson (2017), Chen (2016) y Bittencourt (2004).}
+
+\paragraph{Discurso Sugerido:}
+``La base de este trabajo y de las derivaciones matemáticas presentadas se fundamenta en la literatura estándar del área. Específicamente en el texto de Davidson para la fundamentación de MHD y sus límites, el clásico libro de Francis Chen para el contorno de integración de Landau y la física de plasmas general, y el volumen de Bittencourt para el desarrollo algebraico de los momentos y ecuaciones de transporte cinético. Quedan las referencias a su entera disposición.''
+
+\consejo{Pasa esta diapositiva rápidamente pero con respeto, mencionando la importancia de cada autor en tu preparación.}
+\end{slideguide}
+
+
+\begin{slideguide}{Diapositiva 28: Despedida (¡Muchas Gracias!)}
+\visualizacion{Diapositiva de cierre en fondo oscuro (\texttt{darkbg}) con mensaje de agradecimiento y datos de contacto, invitando a la ronda de preguntas.}
+
+\paragraph{Discurso Sugerido:}
+``Con esto concluyo mi presentación. Agradezco sinceramente su valioso tiempo y atención. En este momento, quedo a su entera disposición para responder cualquier pregunta, duda o comentario que deseen formular sobre el tema. Muchas gracias.''
+
+\consejo{Mantén una postura erguida y una expresión atenta. No te apresures a responder las preguntas del jurado; tómate un par de segundos para procesar la pregunta antes de hablar.}
+\end{slideguide}
+
+\newpage
+
+\section{Preguntas del Jurado y Respuestas Sugeridas}
+Esta sección anticipa las preguntas más rigurosas que un jurado académico de física o matemáticas podría formular, proporcionando respuestas físicas detalladas.
+
+\subsection{Pregunta 1: ¿Por qué la integración por partes del término de Lorentz en el momento de orden 0 se anula de forma exacta? Detalle los pasos.}
+\textbf{Respuesta del Orador:}
+El término de fuerza de Lorentz es de la forma:
+\begin{equation}
+    \int \left( \frac{q_s}{m_s} (\mathbf{E} + \mathbf{v} \times \mathbf{B}) \cdot \frac{\partial f_s}{\partial \mathbf{v}} \right) d^3v
+\end{equation}
+Para resolver esto, aplicamos integración por partes o el teorema de la divergencia en el espacio de velocidades. Definimos la divergencia en velocidad de la fuerza de Lorentz $\mathbf{F}_L = q_s (\mathbf{E} + \mathbf{v} \times \mathbf{B})$:
+\begin{equation}
+    \nabla_v \cdot \mathbf{F}_L = q_s \left( \nabla_v \cdot \mathbf{E} + \nabla_v \cdot (\mathbf{v} \times \mathbf{B}) \right)
+\end{equation}
+El campo eléctrico $\mathbf{E}(\mathbf{x},t)$ es independiente de la velocidad $\mathbf{v}$, por lo que su gradiente en velocidad es cero.
+Para el término magnético, utilizando identidades vectoriales:
+\begin{equation}
+    \nabla_v \cdot (\mathbf{v} \times \mathbf{B}) = \mathbf{B} \cdot (\nabla_v \times \mathbf{v}) - \mathbf{v} \cdot (\nabla_v \times \mathbf{B})
+\end{equation}
+Dado que el rotor de la velocidad respecto a sí misma es cero ($\nabla_v \times \mathbf{v} = 0$), y el campo magnético $\mathbf{B}(\mathbf{x},t)$ no depende de $\mathbf{v}$, toda la divergencia de la fuerza es estrictamente cero: $\nabla_v \cdot \mathbf{F}_L = 0$.
+Por lo tanto, reescribiendo la integral:
+\begin{equation}
+    \int \mathbf{F}_L \cdot \frac{\partial f_s}{\partial \mathbf{v}} d^3v = \int \nabla_v \cdot (f_s \mathbf{F}_L) d^3v - \int f_s (\nabla_v \cdot \mathbf{F}_L) d^3v
+\end{equation}
+El segundo término se anula porque la divergencia es cero. El primer término es la integral de una divergencia total que, por el teorema de Gauss en el espacio de velocidades, se convierte en una integral de superficie en el infinito:
+\begin{equation}
+    \oint_{\infty} f_s \mathbf{F}_L \cdot d\mathbf{S}_v
+\end{equation}
+Como la función de distribución física $f_s$ debe decaer a cero en el infinito de velocidades para que la energía del sistema sea finita, el flujo en la superficie límite es cero. Por lo tanto, toda la integral se anula de forma exacta.
+
+\subsection{Pregunta 2: ¿Cómo es posible que el amortiguamiento de Landau genere disipación de la onda si la ecuación de Vlasov conserva la entropía en el espacio de fases (es reversible)?}
+\textbf{Respuesta del Orador:}
+Esta es una pregunta excelente que toca la paradoja de la reversibilidad. Es cierto que la ecuación de Vlasov no tiene colisiones y, por tanto, el teorema de Liouville garantiza que el volumen en el espacio de fases y la entropía cinética definida como $S = -\int f \ln f \, d^3x d^3v$ se conservan estrictamente en el tiempo.
+El amortiguamiento de Landau no es una disipación termodinámica en el sentido clásico de aumento de entropía física. Lo que ocurre es un fenómeno de \textit{mezcla en fase (phase-mixing)}.
+A medida que la onda interactúa con las partículas resonantes, la función de distribución $f(x,v,t)$ desarrolla oscilaciones extremadamente finas y complejas en el espacio de velocidades (se filamenta). Si medimos el campo eléctrico o integramos macroscópicamente la densidad para ver la amplitud de la onda, esta parece decaer exponencialmente porque las fluctuaciones microscópicas de la distribución se cancelan entre sí al integrarse.
+Es decir, la información del estado inicial no se ha perdido (el sistema sigue siendo reversible), pero se ha transferido a escalas de velocidad tan finamente texturadas que cualquier promediado macroscópico (o resolución numérica finita) la percibe como una amortiguación disipativa irreversible. Si revirtiéramos de forma exacta la velocidad de todas las partículas en un instante, la onda se reconstruiría de la nada, un fenómeno conocido como el \textit{eco de plasma}.
+
+\subsection{Pregunta 3: En la inestabilidad de doble haz, ¿cuál es el mecanismo físico que detiene el crecimiento exponencial de la energía electrostática (saturación)?}
+\textbf{Respuesta del Orador:}
+El crecimiento lineal de la inestabilidad de doble haz asume que las perturbaciones son infinitesimalmente pequeñas. En este régimen, los electrones se modulan espacialmente y ceden energía al campo eléctrico de forma continua.
+Sin embargo, a medida que la amplitud del campo eléctrico $E_x$ crece exponencialmente, el pozo de potencial electrostático asociado a la onda se vuelve extremadamente profundo. El mecanismo físico de saturación es el \textit{atrapamiento de partículas}.
+Cuando la velocidad de oscilación de los electrones dentro de los pozos de potencial de la onda (la frecuencia de rebote de Bounce $\omega_b = \sqrt{e k E_x / m_e}$) se vuelve comparable con la tasa de crecimiento de la inestabilidad $\gamma$, los electrones que alimentaban la onda ya no pueden seguir cruzando los máximos de potencial. Quedan atrapados y comienzan a girar en el espacio de fases dentro del pozo.
+Al orbitar, algunos electrones que antes eran más lentos ahora son acelerados por la onda, y los que eran más rápidos son frenados. Esto ecualiza las densidades de partículas lentas y rápidas en la zona de resonancia, aplanando la función de distribución local ($\partial f / \partial v \to 0$). Al eliminarse la pendiente positiva de la distribución, el plasma deja de transferir energía neta al campo, lo que detiene de forma abrupta el crecimiento exponencial de la energía electrostática, alcanzando el pico de saturación.
+
+\subsection{Pregunta 4: ¿Qué es el calentamiento numérico de rejilla en códigos PIC y cómo se relaciona con la longitud de Debye?}
+\textbf{Respuesta del Orador:}
+El calentamiento numérico de rejilla (o grid heating) es una inestabilidad puramente artificial que ocurre en simulaciones PIC si no se respeta la condición de que el tamaño de la celda de la malla sea menor que la longitud de Debye física ($\Delta x \lesssim \lambda_D$).
+En el algoritmo PIC, las fuerzas físicas se interpolan desde una malla discreta hacia las macropartículas continuas. Si la celda espacial $\Delta x$ es mayor que la longitud de Debye, la malla no tiene la resolución suficiente para representar las micro-fuerzas de blindaje electrostático que ocurren a esa escala.
+Como consecuencia, las partículas experimentan fuerzas auto-consistentes de malla que están desfasadas espacialmente debido a la discretización. Esto introduce un ruido electrostático artificial que transfiere energía numérica desde la malla hacia las partículas. Las partículas ganan energía cinética espuria y el plasma se calienta artificialmente hasta que su temperatura es lo suficientemente alta como para que la longitud de Debye física aumente y satisfaga la condición de estabilidad ($\lambda_D \geq \Delta x$). Para evitar este artefacto numérico que arruinaría diagnósticos físicos de temperatura, siempre configuramos la celda espacial para que sea menor que la longitud de Debye inicial.
+
+\end{document}
